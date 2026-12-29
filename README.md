@@ -97,3 +97,37 @@ Current preview: https://arizona-demo.vercel.app (Vercel project `arizona`, team
 - `robots.txt` disallows crawling on purpose: the content is synthetic. Preview deployments also
   carry Vercel's `x-robots-tag: noindex`.
 - Images are CSS placeholders, not photographs.
+
+
+---
+
+## December 29, 2026 — challenge integration note
+
+**Important:** The original README above describes the older Phase 1 demo. The current source tree also includes a Base44-hosted backend and server-backed pages. See [architecture](docs/ARCHITECTURE.md), [production integration report](docs/production-report.md), [engineering instructions](AGENTS.md), and [challenge evidence pack](docs/CODEX-EVIDENCE-PACK.md).
+
+### What exists versus what is proposed
+
+- The current deployed backend is a Base44 Deno function with a Base44-managed document database, with a Next.js API proxy. Supabase and Firebase are **not integrated**.
+- Earlier reports document accounts, listing search, inquiries, bookings, admin approval and partner tools. Those are inherited, not new work from this challenge.
+- Challenge-specific code adds action-routing validation plus regression tests, documentation and automated GitHub checks. See the isolated branch and PR for exact commits.
+- Real verification email, third-party payments, product checkout, uploads and relational booking transactions are not production-ready. Do not submit real user/customer data or collect real payments in the challenge prototype.
+
+### Reproduce quality gates
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+GitHub Actions runs the same gates. The state-changing E2E scripts are intentionally omitted from CI until an isolated seeded backend is authorized; running them against a production database would create accounts, bookings and approvals.
+
+### Deployment safety
+
+Use a preview deployment tied to the PR commit first; confirm the project's Vercel Git integration and environment configuration. Do not assume pushing to GitHub automatically updates `https://arizonaprojectcodex.vercel.app/`. Do not change the previously deployed `arizona-demo.vercel.app` project without explicit approval. See [roadmap](docs/ROADMAP.md) for the manual acceptance checklist.
+
+### Provenance
+
+Arizona branding, the original user interface, the Base44-integrated backend and historical reports predate this challenge branch. New changes are identified in the [evidence pack](docs/CODEX-EVIDENCE-PACK.md). Codex model traces and token telemetry are not claimed when not available.
