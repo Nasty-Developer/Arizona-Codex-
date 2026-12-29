@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { currentUser, serverApi } from "@/lib/api/server";
 import { ReplyForm } from "@/components/partner/reply-form";
+import { BookingStatusActions } from "@/components/listings/booking-status-actions";
 
 export const metadata: Metadata = { title: "Bookings and enquiries" };
 
@@ -56,14 +57,14 @@ export default async function PartnerRequestsPage() {
 
       <section className="mt-9">
         <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-muted">Bookings ({bookings.length})</h2>
-        <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-surface shadow-e1">
-          <table className="w-full text-left text-[13px]">
+        <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface shadow-e1">
+          <table className="w-full min-w-[680px] text-left text-[13px]">
             <thead className="bg-surface-2/60 text-[11px] uppercase tracking-wide text-ink-muted">
-              <tr><th className="px-4 py-2.5">Reference</th><th className="px-4 py-2.5">Starts</th><th className="px-4 py-2.5">Status</th><th className="px-4 py-2.5 text-right">Value</th></tr>
+              <tr><th className="px-4 py-2.5">Reference</th><th className="px-4 py-2.5">Starts</th><th className="px-4 py-2.5">Status</th><th className="px-4 py-2.5 text-right">Value</th><th className="px-4 py-2.5">Manage</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {bookings.length === 0 ? (
-                <tr><td colSpan={4} className="px-4 py-6 text-center text-ink-muted">No bookings yet.</td></tr>
+                <tr><td colSpan={5} className="px-4 py-6 text-center text-ink-muted">No bookings yet.</td></tr>
               ) : null}
               {bookings.map((booking) => (
                 <tr key={booking.id}>
@@ -71,6 +72,7 @@ export default async function PartnerRequestsPage() {
                   <td className="px-4 py-2.5 text-ink-muted">{new Date(booking.starts_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
                   <td className="px-4 py-2.5 capitalize text-ink-soft">{booking.status}</td>
                   <td className="px-4 py-2.5 text-right font-semibold text-ink">₹{booking.price_inr.toLocaleString("en-IN")}</td>
+                  <td className="px-4 py-2.5"><BookingStatusActions bookingId={booking.id} status={booking.status} actor="provider" /></td>
                 </tr>
               ))}
             </tbody>
