@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --canvas: #fbfcfe;
+  --surface: #ffffff;
+  --surface-2: #f2f5fa;
+  --surface-3: #e7edf6;
+  --ink: #0a1322;
+  --ink-soft: #2c3a50;
+  --ink-muted: #5a6880;
+  --line: #dbe2ec;
+  --line-strong: #c3cddc;
+  --accent: #17427e;
+  --accent-hover: #10325f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7eef9;
+  --focus: #2f6fd0;
+  --danger: #a3252b;
+  --success: #1f6b4a;
+  --warning: #8a5a10;
+  --brand-midnight: #080f20;
+  --brand-steel: #263b59;
+  --brand-silver: #c0c8d4;
+  --brand-platinum: #f5f7fa;
+  --shadow-1: 0 1px 2px rgba(10, 19, 34, 0.06), 0 1px 3px rgba(10, 19, 34, 0.04);
+  --shadow-2: 0 8px 24px -12px rgba(10, 19, 34, 0.24);
+  --shadow-3: 0 24px 60px -28px rgba(8, 15, 32, 0.45);
+}
+
+[data-theme="dark"] {
+  --canvas: #080f20;
+  --surface: #0d1729;
+  --surface-2: #121e33;
+  --surface-3: #18263e;
+  --ink: #f5f7fa;
+  --ink-soft: #d3dbe6;
+  --ink-muted: #9aa9bf;
+  --line: #22314a;
+  --line-strong: #334764;
+  --accent: #9dbcec;
+  --accent-hover: #b9d0f3;
+  --accent-ink: #07101f;
+  --accent-soft: #17263f;
+  --focus: #9dbcec;
+  --danger: #f0959a;
+  --success: #7fd1aa;
+  --warning: #e8be79;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+  --shadow-3: 0 28px 70px -30px rgba(0, 0, 0, 0.85);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-midnight: var(--brand-midnight);
+  --color-steel: var(--brand-steel);
+  --color-silver: var(--brand-silver);
+  --color-platinum: var(--brand-platinum);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --shadow-e1: var(--shadow-1);
+  --shadow-e2: var(--shadow-2);
+  --shadow-e3: var(--shadow-3);
+  --shadow-lift: 0 18px 40px -22px rgba(8, 15, 32, 0.38), 0 2px 6px -2px rgba(8, 15, 32, 0.1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.026em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.034em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .container-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-1);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -3rem;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: top 140ms ease;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Soft ink gradient for the second half of a headline. */
+  .text-gradient {
+    background-image: linear-gradient(96deg, var(--accent) 0%, var(--brand-steel) 62%, var(--ink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  [data-theme="dark"] .text-gradient {
+    background-image: linear-gradient(96deg, #cfe0f7 0%, var(--accent) 55%, #8fa6c6 100%);
+  }
+
+  /* Card hover: a lift that stays cheap (transform + shadow only). */
+  .card-lift {
+    transition:
+      transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .tile-sheen {
+    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 70%);
+  }
+
+  .glass-pill {
+    background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .dot-live {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 60%, transparent);
+    animation: pulse-dot 2.6s ease-out infinite;
+  }
+
+  /* Scroll-driven reveal, no JavaScript. Browsers without support render statically. */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 6% cover 24%;
+      }
+    }
+  }
+}
