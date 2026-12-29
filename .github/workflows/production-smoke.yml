@@ -1,0 +1,25 @@
+name: Arizona production smoke (read-only)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-check:
+    name: Verify exact production URL
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Read-only frontend and backend smoke
+        env:
+          BASE: https://arizonaprojectcodex.vercel.app
+          SMOKE_ATTEMPTS: "12"
+        run: node scripts/verify-production.mjs
