@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { actionPayload } from "@/lib/api/action-payload";
+import { trustedWriteOrigin } from "@/lib/api/request-origin";
 
 /**
  * Server-side proxy to the Arizona API.
@@ -16,6 +17,9 @@ const MAX_AGE = 60 * 60 * 24 * 14;
 export async function POST(request: NextRequest, context: { params: Promise<{ action: string }> }) {
   const { action } = await context.params;
   if (!action) return NextResponse.json({ ok: false, error: { code: "bad_request", message: "Missing action" } }, { status: 400 });
+  if (!trustedWriteOrigin(request.headers.get("origin"), request.nextUrl.origin, request.headers.get("sec-fetch-site"))) {
+    return NextResponse.json({ ok: false, error: { code: "forbidden", message: "Cross-origin API requests are not permitted." } }, { status: 403 });
+  }
 
   let raw: unknown;
   try {
