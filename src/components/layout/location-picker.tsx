@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 import { useState } from "react";
 import { CITIES, cityById } from "@/lib/fixtures/cities";
 import { useDemo } from "@/lib/store/demo-store";
@@ -19,11 +19,11 @@ export function LocationPicker() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-sm font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+        className="inline-flex h-11 max-w-full items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-sm font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
         aria-label={`Change city. Current city ${city.name}`}
       >
-        <MapPin className="size-3.5 text-ink-muted" aria-hidden="true" />
-        <span className="max-w-24 truncate">{city.name}</span>
+        <MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />
+        <span className="max-w-[5rem] truncate sm:max-w-24">{city.name}</span><ChevronDown className="size-4 shrink-0" aria-hidden="true" />
       </button>
 
       <Dialog

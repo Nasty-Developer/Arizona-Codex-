@@ -1,5 +1,8 @@
 /** Verified Pexels photo sources. These are illustrative stock, never provider/professional identities. */
 export const PHOTO_SOURCES = {
+  "artisan": "https://www.pexels.com/photo/hands-of-potter-making-clay-pot-16272009/",
+  "neighbourhood": "https://www.pexels.com/photo/cozy-cafe-interior-with-natural-light-and-plants-31133774/",
+  "dining": "https://www.pexels.com/photo/delicious-indian-curry-in-creamy-sauce-with-naan-33430557/",
   "home-services": "https://www.pexels.com/photo/red-and-black-vacuum-in-close-up-shot-9462141/",
   "repairs": "https://www.pexels.com/photo/crop-mechanic-choosing-metal-tools-for-repair-in-garage-3855223/",
   "food": "https://www.pexels.com/photo/restaurant-interior-18658223/",
@@ -24,7 +27,7 @@ export const PHOTO_SOURCES = {
   "vesu-plumbing-co": "https://www.pexels.com/photo/close-up-of-man-using-a-spanner-16509869/"
 } as const;
 
-const CATEGORY_PHOTOS = new Set<string>(["home-services","repairs","food","shopping","creative","health","learning","mobility","events","beauty"]);
+const CATEGORY_PHOTOS = new Set<string>(["dining","home-services","repairs","food","shopping","creative","health","learning","mobility","events","beauty"]);
 const LISTING_PHOTOS = new Set<string>(["studio-meridian","anayas-tiffin","clarity-maths-lab","marina-bakehouse","copperline-home","lakeside-physio","harbour-loom","marigold-events","northwind-cooling","quiet-cut-salon","ridge-motors-care","vesu-plumbing-co"]);
 export const PHOTO_BASE = "/marketplace-photos/v1";
 

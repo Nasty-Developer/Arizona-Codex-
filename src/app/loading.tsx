@@ -1,14 +1,9 @@
+import { LogoMark } from "@/components/brand/logo";
+
 export default function Loading() {
-  return (
-    <div className="container-page py-16" role="status" aria-live="polite">
-      <span className="sr-only">Loading page</span>
-      <div className="h-8 w-48 animate-pulse rounded-md bg-surface-2" aria-hidden="true" />
-      <div className="mt-4 h-4 w-72 animate-pulse rounded bg-surface-2" aria-hidden="true" />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <div key={index} className="h-72 animate-pulse rounded-xl border border-line bg-surface-2" />
-        ))}
-      </div>
-    </div>
-  );
+  return <div className="container-page grid min-h-[calc(100svh-4rem)] place-content-center justify-items-center gap-4" role="status">
+    <LogoMark size={96} />
+    <span className="pl-2 text-lg font-bold tracking-[0.32em]">ARIZONA</span>
+    <span className="text-sm text-ink-muted motion-safe:animate-pulse">Loading…</span>
+  </div>;
 }

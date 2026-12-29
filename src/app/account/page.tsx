@@ -38,14 +38,14 @@ export default async function AccountPage() {
             <UserRound className="size-5" aria-hidden="true" />
           </span>
           <h1 className="mt-4 text-lg font-bold text-ink">Sign in to see your account</h1>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">
-            Bookings, enquiries, saved businesses and notifications all live against your account.
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            Keep track of your bookings, messages and saved businesses.
           </p>
           <div className="mt-5 flex justify-center gap-2">
-            <Link href="/login" className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink">
+            <Link href="/login" className="inline-flex h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
               Sign in
             </Link>
-            <Link href="/register" className="inline-flex h-10 items-center rounded-full border border-line px-4 text-[13px] font-medium text-ink-soft hover:text-ink">
+            <Link href="/register" className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-medium text-ink-soft hover:text-ink">
               Create account
             </Link>
           </div>
@@ -69,18 +69,18 @@ export default async function AccountPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-[1.7rem] font-extrabold leading-tight text-ink">Hello, {user.full_name.split(" ")[0]}</h1>
-          <p className="mt-1 text-[13.5px] text-ink-muted">
+          <p className="mt-1 text-sm text-ink-muted">
             {user.email} · {user.role.replace("_", " ")}
             {user.email_verified ? "" : " · email not verified"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {user.role === "admin" ? (
-            <Link href="/admin" className="inline-flex h-9 items-center rounded-full border border-line px-3 text-[12.5px] font-medium text-ink-soft hover:text-ink">
+            <Link href="/admin" className="inline-flex h-11 items-center rounded-full border border-line px-3 text-sm font-medium text-ink-soft hover:text-ink">
               Admin
             </Link>
           ) : null}
-          <Link href="/partner/dashboard" className="inline-flex h-9 items-center rounded-full border border-line px-3 text-[12.5px] font-medium text-ink-soft hover:text-ink">
+          <Link href="/partner/dashboard" className="inline-flex h-11 items-center rounded-full border border-line px-3 text-sm font-medium text-ink-soft hover:text-ink">
             Business dashboard
           </Link>
           <LogoutButton />
@@ -88,7 +88,7 @@ export default async function AccountPage() {
       </div>
 
       {!user.email_verified ? (
-        <p className="mt-4 rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-[12.5px] text-warning">
+        <p className="mt-4 rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
           Verify your email to unlock bookings.{" "}
           <Link href="/verify" className="font-semibold underline underline-offset-2">
             Verify now
@@ -108,7 +108,7 @@ export default async function AccountPage() {
               title="No bookings yet"
               body="Find a business you like and request a slot. Your requests and their status show up here."
               action={
-                <Link href="/discover" className="mt-2 inline-flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink">
+                <Link href="/discover" className="mt-2 inline-flex h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
                   Browse businesses
                 </Link>
               }
@@ -119,19 +119,19 @@ export default async function AccountPage() {
             {bookingRows.map((booking) => (
               <li key={booking.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 shadow-e1">
                 <div>
-                  <p className="text-[13.5px] font-semibold text-ink">
+                  <p className="text-sm font-semibold text-ink">
                     <Link href={`/business/${booking.business_slug}`} className="hover:underline">
                       {booking.business_name}
                     </Link>{" "}
-                    <span className="font-mono text-[11px] text-ink-muted">{booking.reference}</span>
+                    <span className="font-mono text-sm text-ink-muted">{booking.reference}</span>
                   </p>
-                  <p className="mt-0.5 text-[12px] text-ink-muted">
+                  <p className="mt-0.5 text-sm text-ink-muted">
                     {new Date(booking.starts_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[13px] font-semibold text-ink">{inr(booking.price_inr)}</p>
-                  <p className="text-[11px] uppercase tracking-wide text-ink-muted">{booking.status.replace("_", " ")}</p>
+                  <p className="text-sm font-semibold text-ink">{inr(booking.price_inr)}</p>
+                  <p className="text-sm uppercase tracking-wide text-ink-muted">{booking.status.replace("_", " ")}</p>
                   <div className="mt-2"><BookingStatusActions bookingId={booking.id} status={booking.status} actor="customer" /></div>
                 </div>
               </li>
@@ -146,7 +146,7 @@ export default async function AccountPage() {
           Saved businesses
         </h2>
         {savedRows.length === 0 ? (
-          <p className="mt-2 text-[13px] text-ink-muted">Nothing saved yet. Use the bookmark on any card.</p>
+          <p className="mt-2 text-sm text-ink-muted">Nothing saved yet. Use the bookmark on any card.</p>
         ) : (
           <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {savedRows.map((listing) => (
@@ -164,17 +164,17 @@ export default async function AccountPage() {
           Notifications
         </h2>
         {notificationRows.length === 0 ? (
-          <p className="mt-2 text-[13px] text-ink-muted">Nothing yet. Booking and enquiry updates arrive here.</p>
+          <p className="mt-2 text-sm text-ink-muted">Nothing yet. Booking and enquiry updates arrive here.</p>
         ) : (
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
             {notificationRows.map((notification) => (
               <li key={notification.id} className="p-3">
-                <p className="text-[13px] font-semibold text-ink">
+                <p className="text-sm font-semibold text-ink">
                   {notification.title}
-                  {notification.read_at ? null : <span className="ml-2 rounded-full bg-accent px-1.5 text-[10px] font-semibold text-accent-ink">new</span>}
+                  {notification.read_at ? null : <span className="ml-2 rounded-lg bg-accent px-1.5 text-sm font-semibold text-accent-ink">new</span>}
                 </p>
-                <p className="mt-0.5 text-[12.5px] text-ink-muted">{notification.body}</p>
-                <p className="mt-0.5 text-[11px] text-ink-muted">{new Date(notification.created_date).toLocaleDateString("en-IN")}</p>
+                <p className="mt-0.5 text-sm text-ink-muted">{notification.body}</p>
+                <p className="mt-0.5 text-sm text-ink-muted">{new Date(notification.created_date).toLocaleDateString("en-IN")}</p>
               </li>
             ))}
           </ul>

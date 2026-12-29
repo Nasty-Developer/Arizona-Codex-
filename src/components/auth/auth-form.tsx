@@ -89,54 +89,54 @@ export function AuthForm({ mode, token: initialToken = "", next = "/account" }: 
   }
 
   return (
-    <div className="mx-auto w-full max-w-md">
+    <div className="mx-auto w-full max-w-md auth-panel">
       <h1 className="text-[1.7rem] font-extrabold leading-tight text-ink">{copy.title}</h1>
-      <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">{copy.intro}</p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted">{copy.intro}</p>
 
       <form onSubmit={submit} className="mt-6 space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-e1">
         {mode === "register" ? (
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Full name</span>
+            <span className="text-sm font-semibold text-ink-muted">Full name</span>
             <input
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
               required
               minLength={2}
               autoComplete="name"
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
             />
           </label>
         ) : null}
 
         {mode === "login" || mode === "register" || mode === "forgot" ? (
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Email</span>
+            <span className="text-sm font-semibold text-ink-muted">Email</span>
             <input
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
               autoComplete="email"
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
             />
           </label>
         ) : null}
 
         {mode === "reset" ? (
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Reset token</span>
+            <span className="text-sm font-semibold text-ink-muted">Reset token</span>
             <input
               value={token}
               onChange={(event) => setToken(event.target.value)}
               required
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 font-mono text-[12px] text-ink"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 font-mono text-sm text-ink"
             />
           </label>
         ) : null}
 
         {mode === "login" || mode === "register" || mode === "reset" ? (
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+            <span className="text-sm font-semibold text-ink-muted">
               {mode === "reset" ? "New password" : "Password"}
             </span>
             <input
@@ -146,20 +146,20 @@ export function AuthForm({ mode, token: initialToken = "", next = "/account" }: 
               required
               minLength={10}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
             />
-            {mode !== "login" ? <span className="mt-1 block text-[11px] text-ink-muted">At least 10 characters with one letter and one number.</span> : null}
+            {mode !== "login" ? <span className="mt-1 block text-sm text-ink-muted">At least 10 characters with one letter and one number.</span> : null}
           </label>
         ) : null}
 
         {mode === "register" ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">City</span>
+              <span className="text-sm font-semibold text-ink-muted">City</span>
               <select
                 value={city}
                 onChange={(event) => setCity(event.target.value)}
-                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
               >
                 {["mumbai", "pune", "bengaluru", "delhi", "hyderabad", "ahmedabad", "jaipur", "kolkata", "chennai", "surat"].map((id) => (
                   <option key={id} value={id}>
@@ -169,11 +169,11 @@ export function AuthForm({ mode, token: initialToken = "", next = "/account" }: 
               </select>
             </label>
             <label className="block">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">I am a</span>
+              <span className="text-sm font-semibold text-ink-muted">I am a</span>
               <select
                 value={role}
                 onChange={(event) => setRole(event.target.value as "customer" | "business_owner")}
-                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
               >
                 <option value="customer">Customer</option>
                 <option value="business_owner">Business owner</option>
@@ -182,8 +182,8 @@ export function AuthForm({ mode, token: initialToken = "", next = "/account" }: 
           </div>
         ) : null}
 
-        {error ? <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-[12.5px] text-danger">{error}</p> : null}
-        {notice ? <p className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-[12.5px] text-ink-soft">{notice}</p> : null}
+        {error ? <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p> : null}
+        {notice ? <p className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink-soft">{notice}</p> : null}
 
         <Button type="submit" disabled={busy} className="w-full">
           {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
@@ -191,7 +191,7 @@ export function AuthForm({ mode, token: initialToken = "", next = "/account" }: 
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-[12.5px] text-ink-muted">
+      <p className="mt-4 text-center text-sm text-ink-muted">
         {mode === "login" ? (
           <>
             New here?{" "}

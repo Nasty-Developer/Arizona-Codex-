@@ -19,7 +19,7 @@ export default async function SavedPage() {
           title="Sign in to keep a shortlist"
           body="Saved businesses are stored against your account so they follow you between devices."
           action={
-            <Link href="/login" className="mt-2 inline-flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink">
+            <Link href="/login" className="mt-2 inline-flex h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
               Sign in
             </Link>
           }
@@ -34,7 +34,7 @@ export default async function SavedPage() {
   return (
     <div className="container-page py-10">
       <h1 className="text-[1.7rem] font-extrabold leading-tight text-ink">Saved</h1>
-      <p className="mt-1 text-[13.5px] text-ink-muted">{items.length} {items.length === 1 ? "business" : "businesses"} in your shortlist.</p>
+      <p className="mt-1 text-sm text-ink-muted">{items.length} {items.length === 1 ? "business" : "businesses"} in your shortlist.</p>
       {items.length === 0 ? (
         <div className="mt-6">
           <EmptyState
@@ -42,7 +42,7 @@ export default async function SavedPage() {
             title="Nothing saved yet"
             body="Use the bookmark on any card to keep it here."
             action={
-              <Link href="/discover" className="mt-2 inline-flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink">
+              <Link href="/discover" className="mt-2 inline-flex h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
                 Browse businesses
               </Link>
             }

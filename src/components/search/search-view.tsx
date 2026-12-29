@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { SearchX, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { SearchX, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { CATEGORIES, categoryName } from "@/lib/fixtures/categories";
@@ -155,8 +155,7 @@ export function SearchView({
                 onClick={() => setAssistantOpen(true)}
                 aria-label="Open the search assistant"
               >
-                <Sparkles className="size-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline" aria-hidden="true">
+                <span aria-hidden="true">
                   Assistant
                 </span>
               </Button>

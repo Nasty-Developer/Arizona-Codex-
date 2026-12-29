@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PackageSearch, SlidersHorizontal } from "lucide-react";
+import { FilterPanel } from "./filter-panel";
+import { PackageSearch } from "lucide-react";
 import type { ApiCategory, SearchResponse } from "@/lib/data/catalog";
 import { toListing } from "@/lib/data/catalog";
 import { CITIES } from "@/lib/fixtures/cities";
@@ -26,7 +27,7 @@ export function CatalogView({ mode, query, data, categories, activeCategory, sor
   const results = data.results.map(toListing);
   const active = categories.find(category => category.slug === activeCategory);
   const categoryRoute = basePath.startsWith("/category/");
-  const inputStyle = "mt-1 h-10 w-full min-w-0 rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink";
+  const inputStyle = "mt-1 h-11 w-full min-w-0 rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink";
   const clearHref = mode === "search" && query ? buildHref("/search", {}, { q: query }) : categoryRoute ? basePath : "/discover";
   function filterCategory(slug: string | null) {
     return categoryRoute
@@ -41,24 +42,26 @@ export function CatalogView({ mode, query, data, categories, activeCategory, sor
       {active ? <p className="mt-1 text-sm text-ink-muted">{active.description}</p> : null}
       <nav aria-label="Filter by category" className="mt-5 overflow-x-auto pb-2">
         <ul className="flex gap-2">
-          <li><Link href={filterCategory(null)} aria-current={!activeCategory ? "page" : undefined} className={cn("inline-flex min-h-10 items-center rounded-lg border px-3 text-sm font-medium", !activeCategory ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")}>All</Link></li>
-          {categories.map(category => <li key={category.slug}><Link href={filterCategory(category.slug)} aria-current={category.slug === activeCategory ? "page" : undefined} className={cn("inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-sm font-medium hover:border-accent", category.slug === activeCategory ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")} prefetch={false}><CategoryIcon name={category.icon} className="size-4 shrink-0" />{category.name}</Link></li>)}
+          <li><Link href={filterCategory(null)} aria-current={!activeCategory ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-lg border px-3 text-sm font-medium", !activeCategory ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")}>All</Link></li>
+          {categories.map(category => <li key={category.slug}><Link href={filterCategory(category.slug)} aria-current={category.slug === activeCategory ? "page" : undefined} className={cn("inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-sm font-medium hover:border-accent", category.slug === activeCategory ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")} prefetch={false}><CategoryIcon name={category.icon} className="size-4 shrink-0" />{category.name}</Link></li>)}
         </ul>
       </nav>
       <div className="mt-4 grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside aria-label="Listing filters" className="rounded-xl border border-line bg-surface p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><SlidersHorizontal className="size-4" aria-hidden="true" /> Filters</h2>
+        <aside aria-label="Listing filters" className="rounded-xl border border-line bg-surface px-4 py-2 lg:p-4">
+          <FilterPanel>
+
           <form action={basePath} method="get" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {query ? <input type="hidden" name="q" value={query} /> : null}
             {activeCategory && !categoryRoute ? <input type="hidden" name="category" value={activeCategory} /> : null}
             {sort !== "relevance" ? <input type="hidden" name="sort" value={sort} /> : null}
             {searchParams.rating_min ? <input type="hidden" name="rating_min" value={searchParams.rating_min} /> : null}
-            <label className="text-xs font-semibold text-ink-soft">City<select name="city" defaultValue={searchParams.city ?? ""} className={inputStyle}><option value="">All cities</option>{CITIES.map(city => <option key={city.id} value={city.id}>{city.name}</option>)}</select></label>
-            <label className="text-xs font-semibold text-ink-soft">Listing type<select name="kind" defaultValue={searchParams.kind ?? ""} className={inputStyle}><option value="">All types</option><option value="product">Products</option><option value="service">Services</option></select></label>
-            <label className="text-xs font-semibold text-ink-soft">Minimum price (₹)<input type="number" inputMode="numeric" name="price_min" min="0" defaultValue={searchParams.price_min ?? ""} placeholder="Any" className={inputStyle} /></label>
-            <label className="text-xs font-semibold text-ink-soft">Maximum price (₹)<input type="number" inputMode="numeric" name="price_max" min="0" defaultValue={searchParams.price_max ?? ""} placeholder="Any" className={inputStyle} /></label>
-            <div className="flex gap-2 sm:col-span-2 lg:col-span-1"><button type="submit" className="min-h-10 flex-1 rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink">Apply</button><Link href={clearHref} className="flex min-h-10 items-center rounded-lg border border-line px-3 text-sm font-medium text-ink-soft">Clear</Link></div>
+            <label className="text-sm font-semibold text-ink-soft">City<select name="city" defaultValue={searchParams.city ?? ""} className={inputStyle}><option value="">All cities</option>{CITIES.map(city => <option key={city.id} value={city.id}>{city.name}</option>)}</select></label>
+            <label className="text-sm font-semibold text-ink-soft">Listing type<select name="kind" defaultValue={searchParams.kind ?? ""} className={inputStyle}><option value="">All types</option><option value="product">Products</option><option value="service">Services</option></select></label>
+            <label className="text-sm font-semibold text-ink-soft">Minimum price (₹)<input type="number" inputMode="numeric" name="price_min" min="0" defaultValue={searchParams.price_min ?? ""} placeholder="Any" className={inputStyle} /></label>
+            <label className="text-sm font-semibold text-ink-soft">Maximum price (₹)<input type="number" inputMode="numeric" name="price_max" min="0" defaultValue={searchParams.price_max ?? ""} placeholder="Any" className={inputStyle} /></label>
+            <div className="flex gap-2 sm:col-span-2 lg:col-span-1"><button type="submit" className="min-h-11 flex-1 rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink">Apply</button><Link href={clearHref} className="flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium text-ink-soft">Clear</Link></div>
           </form>
+          </FilterPanel>
         </aside>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
@@ -67,10 +70,10 @@ export function CatalogView({ mode, query, data, categories, activeCategory, sor
           </div>
           {results.length === 0 ? (
             <div className="mt-4"><EmptyState icon={PackageSearch} title="No matching listings" body="Try another search, city or category. You can also clear your filters and browse all listings." action={<Link href={clearHref} className="mt-2 inline-flex h-10 items-center rounded-lg border border-line px-4 text-sm font-medium text-accent">Clear filters</Link>} /></div>
-          ) : <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">{results.map((listing, index) => <li key={listing.id} className="min-w-0"><ListingCard listing={listing} eager={index < 3} /></li>)}</ul>}
+          ) : <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{results.map((listing, index) => <li key={listing.id} className="min-w-0"><ListingCard listing={listing} eager={index < 3} /></li>)}</ul>}
           {data.page_count > 1 ? <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-2">{Array.from({ length: data.page_count }, (_, index) => index + 1).map(page => {
             const params = new URLSearchParams(searchParams); if (page === 1) params.delete("page"); else params.set("page", String(page)); const qs = params.toString();
-            return <Link key={page} href={qs ? `${basePath}?${qs}` : basePath} aria-current={page === data.page ? "page" : undefined} className={cn("inline-flex size-10 items-center justify-center rounded-lg border text-sm font-medium", page === data.page ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")}>{page}</Link>;
+            return <Link key={page} href={qs ? `${basePath}?${qs}` : basePath} aria-current={page === data.page ? "page" : undefined} className={cn("inline-flex size-11 items-center justify-center rounded-lg border text-sm font-medium", page === data.page ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")}>{page}</Link>;
           })}</nav> : null}
         </div>
       </div>
