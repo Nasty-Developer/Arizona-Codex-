@@ -73,7 +73,7 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
           </div>
 
           <div className="relative mt-5 overflow-hidden rounded-2xl border border-line shadow-e1">
-            <CategoryPhoto slug={business.category_slug} eager className="max-h-80" />
+            <CategoryPhoto slug={business.category_slug} listingSlug={business.slug} eager variant="detail" className="max-h-[420px]" />
           </div>
 
           {sample ? <p className="mt-4 rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-soft">This is an illustrative sample business. Prices, hours, address and booking requests are demonstration data, not real availability or customer reviews.</p> : null}

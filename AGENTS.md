@@ -25,3 +25,12 @@ Deliver a verifiable, functional, security-conscious marketplace MVP for the Gee
 
 ## Priority order
 Critical security defects → build/CI gates → core marketplace journeys → documentation/evidence → optional enhancements.
+
+## Permanent project scope (owner instruction — 30 December 2026)
+
+**Arizona Codex is the only authorized project for Arizona changes.**
+- GitHub repository: https://github.com/Nasty-Developer/Arizona-Codex-
+- Production URL: https://arizonaprojectcodex.vercel.app/
+- Authorized Vercel project: `arizonaprojectcodex` (project ID `prj_eouhocNboZ5jFHOmsu0RnvIsYdJP`).
+
+Never modify the original Arizona project, `arizona-demo.vercel.app`, or any other repository or deployment. Never create an alternative production URL without the owner's explicit approval. Verify the exact GitHub repository, Vercel project and production domain before making changes; ship approved work exclusively to that domain. A pre-release preview of this same Vercel project is permitted for release verification, not as another production URL. Preserve the original hackathon submission commit and evidence pack; label subsequent work as post-submission development. Do not ask the owner to pick an Arizona version again. If a future request would conflict with this scope, obtain explicit owner approval before taking action.

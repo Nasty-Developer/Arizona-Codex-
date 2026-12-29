@@ -18,18 +18,18 @@ export default async function CategoriesPage() {
       <SectionHeading
         as="h1"
         title="Explore categories"
-        description="Find the type of service or shop you need. Catalogue counts include labelled sample records."
+        description="Browse services and businesses by category. Stock images are illustrative; counts include sample listings."
       />
 
-      <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {list.map((category) => (
           <li key={category.slug}>
             <Link
               href={`/category/${category.slug}`}
               className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface hover:border-accent"
             >
-              <CategoryPhoto slug={category.slug} />
-              <span className="min-w-0 flex-1 p-4">
+              <CategoryPhoto slug={category.slug} variant="directory" />
+              <span className="min-w-0 flex-1 p-3 sm:p-4">
                 <span className="flex items-center gap-1 text-[14.5px] font-semibold text-ink">
                   {category.name}
                   <ArrowUpRight className="size-3.5 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
