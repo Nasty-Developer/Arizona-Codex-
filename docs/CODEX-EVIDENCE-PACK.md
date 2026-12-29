@@ -1,100 +1,143 @@
-# Arizona — Codex Evidence Pack
-**GeeksforGeeks × OpenAI Build with Codex Challenge**  
-**Evidence started:** 2026-12-29 (Asia/Kolkata; exact tool timestamps unavailable)  
+# Arizona — Authentic Build with Codex Challenge Evidence Pack
+
+**Prepared:** 29 December 2026 (Asia/Kolkata)  
+**Challenge:** GeeksforGeeks × OpenAI Build with Codex Challenge  
+**Project:** Arizona — One Place  
 **Repository:** https://github.com/Nasty-Developer/Arizona-Codex-  
-**Target domain:** https://arizonaprojectcodex.vercel.app/  
-**Working branch:** `codex/challenge-evidence-mvp`  
-**Baseline commit:** `2f7a5bf60e286932c9b62dd49a3f3d6f92d1a283`
+**Requested production URL:** https://arizonaprojectcodex.vercel.app/  
+**Baseline inherited commit:** `2f7a5bf60e286932c9b62dd49a3f3d6f92d1a283`  
+**Merged challenge PR:** https://github.com/Nasty-Developer/Arizona-Codex-/pull/1  
+**Squash merge into main:** `a8b3939b6bf3bc81543b1117526311a52612f631` (2026-12-29; observed in connected GitHub)  
+**Final test report:** [docs/TEST-REPORT-2026-12-29.md](TEST-REPORT-2026-12-29.md)
 
-## Integrity statement
-This is a deliberately conservative record of work observed in this challenge session, not a claim that Codex authored the entire app. Original Base44 and earlier manually/AI developed assets and backend remain credited as pre-existing. Do not convert prior test reports into fresh test evidence.
+## Integrity and attribution
 
-### 1. UNDERSTAND
-**Observed:** GitHub repository metadata and recursive tree, `package.json`, `README.md`, `docs/backend-handoff.md`, `docs/qa-report.md`, `docs/production-report.md`, API proxy, server/browser transport, catalogue adapter, tests and frontend source were inspected. Baseline commit and public repository confirmed.
-**Architecture:** Next.js 16 / React 19 / TypeScript / Tailwind v4 → Next.js API proxy → Base44 Deno function → Base44 managed entity store. Authentication is currently first-party sessions. Not Supabase/Postgres or Firebase.
-**Baseline functionality:** Historical production report claims 71/71 API assertions and 30/30 web checks for marketplace search, onboarding, bookings, RBAC, and enquiries. These are previously recorded results, not new runs.
-**Limitations:** Base44 70 entity reads/min/app (according to pre-existing report); no real email verification delivery, payments or upload storage. Existing `README.md` incorrectly describes the original frontend-only phase; source and newer report override it.
+The repository contains substantial **pre-existing Arizona/Base44 work**. Earlier UI, branding, pages, Base44 API code and database were present in the audited baseline. The challenge session did **not** originate all of those assets and does not claim it did. The work described below is the set of commits made through a connected GitHub integration in an assistant session. This is **not** an exported Codex CLI/IDE trace; a distinct Codex runtime was not established. Model token counts and reasoning effort are not exposed and must not be fabricated. Project authentication is currently first-party sessions; data storage is Base44 entities. **Supabase and Firebase have not been integrated.**
 
-### 2. PLAN
-**Challenge work:** `AGENTS.md`, `docs/ARCHITECTURE.md` with Mermaid diagram, `docs/ROADMAP.md` with acceptance gates. Preserves design; makes backend migration conditional on founder approval and provisioning.
+## Lifecycle record
 
-### 3. BUILD
-**Challenge change:** Hardened session proxy to prevent request payload `action` from overriding route action (the original built JSON as `{action, ...payload}`). Invalid or non-object JSON is rejected. Added a dedicated pure-function Vitest regression suite. These changes are committed but were not executed locally.
-**Existing inherited functionality:** Search, onboarding, bookings, catalogue APIs, RBAC, caching, UI, and backend logic pre-date this challenge change. Do not count them as newly written code.
-**Deferred:** Migration to Supabase/Firebase needs services/credentials and approval; no unsupported or destructive auth cutover performed.
+### 1. UNDERSTAND — repository and runtime architecture
 
-### 4. TEST
-**Existing test inventory:** Vitest tests under `src/lib/*.test.ts`, scripts `api-e2e.mjs` and `web-e2e.mjs`. Historical test counts 70 unit, 71 API, 30 web from repository reports (different prior dates and environments).
-**New:** request-body validation regression test with URL-action binding, CI gates. Source change reviewed through GitHub file reads/writes but runtime tests are pending.
-**Execution in this session:** No fresh `npm ci`, `npm test`, `npm run build` or E2E run was completed; workspace clone blocked by network DNS failure. CI run and results: pending. The old counts must not be reported as fresh checks.
+Observed baseline source: `package.json`, repository tree, frontend routes/components, `src/lib/api/*`, `src/lib/data/catalog.ts`, `src/app/api/az/[action]/route.ts`, `functions/arizonaApi.ts`, tests, README and production/QA/backend reports. Architecture is **Next.js 16, React 19, TypeScript and Tailwind CSS v4** on Vercel, with a same-origin JSON API proxy forwarding a session cookie to a **Base44 Deno function** backed by Base44 managed document entities. The predecessor work had search, authentication, business creation, booking, enquiries, moderation and role checks. Historical reports assert 71/71 backend and 30/30 web checks; they were not rerun for this challenge.
 
-### 5. REVIEW
-**Found:** Action override vulnerability in Next proxy; missing origin validation on session-bearing writes; weak PBKDF2 budget, unsafe immediate email verification reported in older backend audit, database concurrency limitations, 70 reads/min quota, mutable E2E scripts with hard-coded seeded admin fixture. 
-**Mitigation:** action fixed by proxy validation/dispatch and regression test; CI avoids mutating live E2E.
-**Open:** Auth and CSRF hardening, staging E2E, concurrency-safe DB, real email delivery, scaling.
+Known inherited limits: no transaction-safe SQL uniqueness for slots, reported 70 entity reads per minute per app, sandbox-only transactions, no real payment collection, no outgoing verification email, image uploads incomplete, and several demo-only customer routes.
 
-### 6. DOCUMENT
-**Challenge:** `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, this evidence document; existing docs preserved.
-**Existing README:** Historical Phase 1 doc was retained as historical context; a challenge addendum now explains the current stack, reproduction commands and provenance.
+### 2. PLAN — recorded engineering strategy
 
-### 7. SHIP
-**Existing historical production:** `arizona-demo.vercel.app` documented by existing reports.
-**Target:** `https://arizonaprojectcodex.vercel.app/` supplied by founder; independent runtime check could not confirm it because public page retrieval failed in this session. No deployment has been performed by this session. A push to GitHub does not prove Vercel deployment.
+Created `AGENTS.md`, `docs/ARCHITECTURE.md` (Mermaid diagram), `docs/ROADMAP.md` and this evidence file. Prioritized a working existing backend/UI, real provider/customer updates through the API, security, tests and production verification. Explicitly deferred destructive database/auth migration without credentials and approval. Kept separate `arizona-demo.vercel.app` unchanged.
 
-### 8. AUTOMATE
-**New:** `.github/workflows/ci.yml` with locked dependency install, ESLint, typecheck, Vitest and Next production build on PR/push and manual dispatch; read-only permission, concurrency control. Status: created; outcome pending first run.
+### 3. BUILD — actual code contributions
 
-## Prompt and response log
-**User prompt (verbatim, 2026-12-29; exact minute of issuance unavailable):**
-> You are my senior software engineering assistant for the GeeksforGeeks × OpenAI Build with Codex Challenge.
->
-> Project: Arizona — One Place for Local Services, Businesses and Opportunities.
->
-> Complete the eight official lifecycle stages: UNDERSTAND, PLAN, BUILD, TEST, REVIEW, DOCUMENT, SHIP, AUTOMATE.
->
-> Mandatory: Codex Evidence Pack. Never invent missing metadata or evidence. Prioritize a fully working MVP because the submission deadline is today.
+- Fixed Next proxy action-dispatch bug: client-supplied JSON `action` cannot override the action selected by the URL. Malformed/non-object JSON returns 400; added unit tests.
+- Added browser Origin and Sec-Fetch-Site checks for session-bearing API requests, with tests. Origin-less server requests remain allowed, so this is not a complete CSRF solution.
+- Built reusable `BookingStatusActions` client component wired to the existing `booking.updateStatus` API, enabling providers to confirm, decline, complete, mark no-show or cancel applicable bookings. Added the controls to `/partner/requests`.
+- Added customer cancellation action to `/account`, backed by the same authenticated API.
+- Implemented provider offering editing (service name, price in INR, active/inactive state) via `business.offering.update` in `/partner/listings`.
+- Replaced `/partner/settings` redirect with persistent profile editing (name, description, area, address, phone) using `business.update`, linked from the provider dashboard.
+- Added two CI workflows and a read-only production smoke script.
 
-*The block above is an excerpt, not the full prompt. Full user request remains in the source chat and includes the repo URL, production URL, requirements and evidence fields.*
+All changes preserve existing Arizona visuals. **New UI code was compiled and unit tested; a fresh live browser walkthrough of every new action was not performed.** The Base44 backend is inherited, and its existing role/ownership checks remain the enforcement boundary. No new Supabase/Firebase, payment or uploads were introduced.
 
-**Assistant activity summary (not a verbatim model response):** inspected repository, baseline docs and code via connected GitHub; discovered a request-body action override; prepared isolated branch with planning, hardening, test, CI and evidence artifacts. Local clone attempt failed because DNS could not resolve github.com.
+### 4. TEST — actual results and missing proof
 
-**Tool/provenance details:** connected GitHub repo reads and writes; local shell clone attempt; public URL retrieval attempted but inconclusive. These are factual actions, not a claim that a specialized Codex runtime was invoked.
+GitHub Actions `Arizona quality gates` PR run [52559885994](https://github.com/Nasty-Developer/Arizona-Codex-/actions/runs/52559885994) on head `d12299233aaa9f1c32d02f9e16de9cbdffd5a548` completed **successfully**, covering `npm ci`, ESLint, TypeScript, **92 passing Vitest tests across 7 files**, and Next.js production build with **36/36** static generation entries. The post-merge main run [52560183413](https://github.com/Nasty-Developer/Arizona-Codex-/actions/runs/52560183413) also **passed** with 92/92 tests and a successful production build. GitHub log timestamps include 2026-12-29 16:09:09 UTC (92 tests) and 16:09:17 UTC (static generation).
 
-## Model, reasoning and usage metadata
-- Actual model surfaced to this session: GPT-6 (assistant). Whether a distinct Codex model/agent executed work: **not established**.
-- Reasoning effort level: **unavailable / not exposed**.
-- Input/output token counts: **unavailable**.
-- Codex CLI invocation, agent trace, skills, checkpoints, workspace diff telemetry: **not available in this session**.
-- Prompt timestamps beyond 2026-12-29: **unavailable**.
-- Git author identity and commit provenance: verify against linked GitHub commit records.
-- Runtime CI/deploy metadata: add only when results are observed.
+The 92 comprise 70 inherited unit assertions and 22 new challenge assertions: `action-payload` (9), `booking-actions` (8), `request-origin` (5). No new state-mutating API E2E was performed: existing E2E scripts create users, bookings, approvals and other rows and require isolated staging. Historical 71/71 and 30/30 reports are *historical*, not fresh evidence.
 
-## Commit ledger
-- Baseline: `2f7a5bf60e286932c9b62dd49a3f3d6f92d1a283` — pre-existing integrated Arizona application; **not** challenge work.
-- Challenge commits observed (2026-12-29, GitHub returned these SHAs):
-  - `edae4cc84a49cebafddfaf55fc6b5c0204027cce` AGENTS.md
-  - `04905945254775a412f081f36fc3ec79be59ca44` CI workflow
-  - `c1d90a633ec18e46b1329fd8bd26b321b2b3b3ea` architecture doc
-  - `3eb71959fef8a480b73a5f8108571f9048c08072` roadmap
-  - `8d03bc15b3427ea6ed678b4c12d15df7da41dcc8` initial evidence pack
-  - `13b7ebfa983e1c058c0e49c2143320ca86d2b03c` action validation helper
-  - `cc77ba1c1ef9c1888ba450bad22597eda67caaf7` regression tests
-  - `d8b1b9c5bb4fd75ba0dfd054b861030cf1fcb1d9` proxy hardening
-  - `6334215a3a99164a588412ea2b0b594b09865917` README modernization note
-  - This evidence file was updated again after these commits; refer to Git history for final SHA.
+### 5. REVIEW — security, performance, accessibility
 
-## Base44 vs. challenge contributions
-| Area | Provenance |
+Fixed the action override and added an Origin/Fetch-Metadata rejection guard. Existing UI patterns and responsive components were retained; provider booking table now horizontally scrolls on smaller screens, with accessible action labels, live error feedback and disabled busy states. CI lint/typecheck/build passed.
+
+Still unresolved: weak inherited password-work-factor and email verification shortcut, Origin-less writes, booking state transition checks not enforced as a strict server-side state machine, document-store booking race conditions, Base44 per-app quota, no live accessibility/Lighthouse retest in this session. Do not claim enterprise-ready auth, high-concurrency capacity or a passed security penetration test.
+
+### 6. DOCUMENT — authored artifacts
+
+Created/updated `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/ROADMAP.md`, `docs/TEST-REPORT-2026-12-29.md` and this evidence pack. README now documents the real inherited backend instead of presenting the old Phase 1 frontend-only state as current.
+
+### 7. SHIP — GitHub complete, target Vercel deployment **NOT verified**
+
+PR #1 was squash-merged to `main` as `a8b3939b6bf3bc81543b1117526311a52612f631`. Main CI succeeded. A separate read-only production smoke [run 52560183391](https://github.com/Nasty-Developer/Arizona-Codex-/actions/runs/52560183391), executed 12 attempts from approximately 2026-12-29 16:08:53 to 16:10:47 UTC, **failed**:
+
+| Read-only endpoint | Observed |
 | --- | --- |
-| Brand, logo, homepage and themes | Pre-existing Arizona/Base44 and earlier work |
-| Base44 Deno function, managed DB entities | Pre-existing integration |
-| API, onboarding, booking and admin functionality | Pre-existing integration |
-| 70 unit / 71 API / 30 web assertions reported historically | Pre-existing test evidence; not rerun in this session |
-| Action proxy hardening and regression test | New in challenge branch |
-| `AGENTS.md`, architecture, roadmap, evidence | New in challenge branch |
-| GitHub Actions CI | New in challenge branch |
-| Supabase/Firebase migration | **Not implemented** |
-| Target-domain deployment | **Not verified / not performed** |
+| GET `/` | HTTP 200; Arizona text found (may be placeholder) |
+| GET `/categories` | HTTP **404** |
+| GET `/login` | HTTP **404** |
+| POST `/api/az/catalog.categories` with `{}` | HTTP **404** |
 
-## Known limitations and submission statement
-The evidence file is accurate only to observed actions; it is not proof of deployment, new real-world users, a completed database migration or automatic Codex-agent telemetry. Do not submit it as proof that all eight stages passed without supplementing real GitHub Actions and Vercel deployment logs. PDF export may be produced as a separate artifact; it should not be called an official Codex trace.
+Therefore **the specified target domain has not been confirmed as running the Next.js marketplace**. GitHub code being merged is not equivalent to a Vercel production deployment. The Vercel project ↔ GitHub repository/branch linkage, root directory and domain alias require inspection in the existing Vercel project. No alternative project or URL was created, and the separate demo was not altered. Current ChatGPT Vercel plugin was not connected during this run; no direct Vercel deployment tool was used. No secret token is recorded here.
+
+### 8. AUTOMATE — reproducible gates
+
+`.github/workflows/ci.yml` runs locked dependency installation, lint, typecheck, unit tests and a Next.js production build on PRs and main pushes. `.github/workflows/production-smoke.yml` runs read-only frontend/backend checks against the exact target URL on main pushes or manual dispatch. Actual first post-merge production smoke failed; the workflow correctly surfaced the discrepancy instead of declaring success.
+
+## Prompt and tool-response record
+
+**Prompt 1 (2026-12-29; verbatim excerpt, original full text in chat):**
+> You are my senior software engineering assistant for the GeeksforGeeks × OpenAI Build with Codex Challenge.
+
+> Complete the eight official lifecycle stages: UNDERSTAND, PLAN, BUILD, TEST, REVIEW, DOCUMENT, SHIP, AUTOMATE.
+
+> Never invent missing metadata or evidence. Mark unavailable information explicitly.
+
+**Prompt 2 (2026-12-29; verbatim excerpt from follow-up request, not a complete reproduction):**
+> Do not stop after repository analysis, planning or documentation. Proceed with actual implementation, testing and deployment.
+
+> Deploy the working Arizona application to: https://arizonaprojectcodex.vercel.app/
+
+> Do not change this URL, create a replacement production project or modify the separate Arizona demo website.
+
+**Actual connected-tool response excerpts (not invented model text):**
+
+```json
+{"sha":"a8b3939b6bf3bc81543b1117526311a52612f631","merged":true,"message":"Pull Request successfully merged"}
+{"run_id":52559885994,"event":"pull_request","status":"completed","conclusion":"success","tests":92}
+{"run_id":52560183413,"event":"push","status":"completed","conclusion":"success","tests":92}
+{"run_id":52560183391,"event":"push","status":"completed","conclusion":"failure"}
+```
+
+The `tests` fields above are **derived from observed GitHub job logs**, not fields copied verbatim from the run endpoint. The merge response keys/value were the connector's actual response. Assistant commentary in chat summarized progress; there is no separate Codex agent transcript available. Exact assistant tool-call timestamps beyond the cited GitHub workflow/commit timestamps were not exposed.
+
+## Actual model, reasoning, usage, and capabilities
+
+| Field | Evidence |
+| --- | --- |
+| Model visible in assistant session | **GPT-6** |
+| Dedicated Codex CLI/IDE agent model | **Unavailable / no distinct Codex agent invocation established** |
+| Reasoning effort | **Unavailable / not exposed** |
+| Input/output token counts | **Unavailable / not exposed** |
+| Codex-specific checkpoints, trace IDs, IDE logs | **Unavailable** |
+| Tools actually used | Connected GitHub read/write, feature branch, file commits, PR creation/merge, GitHub Actions logs, local shell attempting clone (DNS failed), public webpage checks, PDF generation |
+| Deployment direct API call | **Not performed** |
+| Source date | 2026-12-29, GitHub UTC timestamps as above |
+
+## Commit and provenance ledger
+
+| Reference | Change |
+| --- | --- |
+| `2f7a5bf60e286932c9b62dd49a3f3d6f92d1a283` | Imported/pre-challenge Arizona source |
+| `d8b1b9c5bb4fd75ba0dfd054b861030cf1fcb1d9` | Proxy route action hardening |
+| `a4fd4a776583494dc78a64554b0c238b74265db2` | Booking action state helper |
+| `87fc4fc03e1749f0f562fe1db32e12c375716c1b` | Provider/customer booking status controls |
+| `7d6b20075ebee446e95930fa8c03cfd702e01f45` | Provider booking queue wiring |
+| `29e5664c4c34e2308c42d2ba5878868a291f9063` | Customer booking cancellation |
+| `b2cd932f705d08df143c4e1206579b7284bee4a5` | Offering edit component |
+| `bea85fdfdcdaaabd8d3b8fb480cfc161ae1204f8` | Business profile edit component |
+| `fae62487bb03ece6d6529b0e7bc82b43bc2d94ac` | Live partner settings page |
+| `a23c17871b1a8032b90059a504b35f90bc4ed644` | Cross-origin write guard |
+| `d12299233aaa9f1c32d02f9e16de9cbdffd5a548` | Final reviewed PR head |
+| `a8b3939b6bf3bc81543b1117526311a52612f631` | Main squash merge |
+| `948bd90254b4064ffabfa64535827bf45210847a` | Actual test report added after merge |
+
+Other incremental feature, CI and documentation commits are preserved in [PR #1](https://github.com/Nasty-Developer/Arizona-Codex-/pull/1). Their features are not attributed to the original Base44 source.
+
+## Remaining release blockers and limitations
+
+1. **Vercel target is not the actual functional app:** fix existing project's repo/main linkage or deployment/alias; verify routes and backend, rerun read-only smoke.
+2. **Real customer onboarding is not safe:** verification/reset token delivery and password storage hardening require authorized infrastructure.
+3. **No fresh provider/customer two-account E2E demonstration** on the target; requires staging or explicitly authorized controlled synthetic accounts.
+4. **No Supabase/Firebase migration:** would require real service configuration, user identity mapping, RLS, transactional booking uniqueness and rollback design.
+5. **No production payments, object storage or genuine job-matching pipeline.**
+6. **Base44 read quota limits scale:** do not claim 1,000 concurrent user readiness or throughput without independent load tests.
+
+**Submission truth:** The GitHub implementation, 92 green unit tests, quality builds, documentation and CI automation are real. The eight lifecycle stages were addressed but the **SHIP production acceptance gate failed**. Any PDF conversion of this file should retain this disclosure and remain below 10 MB.
