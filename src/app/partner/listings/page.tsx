@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { currentUser, serverApi } from "@/lib/api/server";
 import { AddOffering } from "@/components/partner/add-offering";
+import { EditOffering } from "@/components/partner/edit-offering";
 
 export const metadata: Metadata = { title: "Manage listings" };
 
@@ -52,15 +53,18 @@ export default async function PartnerListingsPage() {
               ) : (
                 <ul className="mt-3 divide-y divide-line">
                   {business.offerings.map((offering) => (
-                    <li key={offering.id} className="flex items-center justify-between gap-3 py-2.5">
+                    <li key={offering.id} className="flex flex-wrap items-start justify-between gap-3 py-2.5">
                       <div className="min-w-0">
                         <p className="truncate text-[13.5px] font-medium text-ink">{offering.name}</p>
                         <p className="text-[11.5px] capitalize text-ink-muted">{offering.kind} · {offering.status}</p>
                       </div>
-                      <p className="shrink-0 text-[13px] font-semibold text-ink">
-                        ₹{offering.price_inr.toLocaleString("en-IN")}
-                        {offering.price_unit ? <span className="ml-1 text-[11px] font-normal text-ink-muted">{offering.price_unit}</span> : null}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className="shrink-0 text-[13px] font-semibold text-ink">
+                          ₹{offering.price_inr.toLocaleString("en-IN")}
+                          {offering.price_unit ? <span className="ml-1 text-[11px] font-normal text-ink-muted">{offering.price_unit}</span> : null}
+                        </p>
+                        <EditOffering offering={offering} />
+                      </div>
                     </li>
                   ))}
                 </ul>
