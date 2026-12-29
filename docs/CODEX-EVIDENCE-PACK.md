@@ -19,13 +19,13 @@ This is a deliberately conservative record of work observed in this challenge se
 **Challenge work:** `AGENTS.md`, `docs/ARCHITECTURE.md` with Mermaid diagram, `docs/ROADMAP.md` with acceptance gates. Preserves design; makes backend migration conditional on founder approval and provisioning.
 
 ### 3. BUILD
-**Challenge change:** Hardened session proxy to prevent request payload `action` from overriding route action (the original built JSON as `{action, ...payload}`). Invalid or non-object JSON is rejected. Added guarded test coverage.
+**Challenge change:** Hardened session proxy to prevent request payload `action` from overriding route action (the original built JSON as `{action, ...payload}`). Invalid or non-object JSON is rejected. Added a dedicated pure-function Vitest regression suite. These changes are committed but were not executed locally.
 **Existing inherited functionality:** Search, onboarding, bookings, catalogue APIs, RBAC, caching, UI, and backend logic pre-date this challenge change. Do not count them as newly written code.
 **Deferred:** Migration to Supabase/Firebase needs services/credentials and approval; no unsupported or destructive auth cutover performed.
 
 ### 4. TEST
 **Existing test inventory:** Vitest tests under `src/lib/*.test.ts`, scripts `api-e2e.mjs` and `web-e2e.mjs`. Historical test counts 70 unit, 71 API, 30 web from repository reports (different prior dates and environments).
-**New:** request-body validation regression test, CI gates.
+**New:** request-body validation regression test with URL-action binding, CI gates. Source change reviewed through GitHub file reads/writes but runtime tests are pending.
 **Execution in this session:** No fresh `npm ci`, `npm test`, `npm run build` or E2E run was completed; workspace clone blocked by network DNS failure. CI run and results: pending. The old counts must not be reported as fresh checks.
 
 ### 5. REVIEW
@@ -35,7 +35,7 @@ This is a deliberately conservative record of work observed in this challenge se
 
 ### 6. DOCUMENT
 **Challenge:** `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, this evidence document; existing docs preserved.
-**Existing README:** Historical Phase 1 doc is stale and needs correction before full release. A challenge-specific README addendum is planned; no undocumented claims.
+**Existing README:** Historical Phase 1 doc was retained as historical context; a challenge addendum now explains the current stack, reproduction commands and provenance.
 
 ### 7. SHIP
 **Existing historical production:** `arizona-demo.vercel.app` documented by existing reports.
@@ -71,7 +71,17 @@ This is a deliberately conservative record of work observed in this challenge se
 
 ## Commit ledger
 - Baseline: `2f7a5bf60e286932c9b62dd49a3f3d6f92d1a283` — pre-existing integrated Arizona application; **not** challenge work.
-- Challenge commits: see Git history on branch `codex/challenge-evidence-mvp`; actual SHAs to be inserted once writes are complete and verified.
+- Challenge commits observed (2026-12-29, GitHub returned these SHAs):
+  - `edae4cc84a49cebafddfaf55fc6b5c0204027cce` AGENTS.md
+  - `04905945254775a412f081f36fc3ec79be59ca44` CI workflow
+  - `c1d90a633ec18e46b1329fd8bd26b321b2b3b3ea` architecture doc
+  - `3eb71959fef8a480b73a5f8108571f9048c08072` roadmap
+  - `8d03bc15b3427ea6ed678b4c12d15df7da41dcc8` initial evidence pack
+  - `13b7ebfa983e1c058c0e49c2143320ca86d2b03c` action validation helper
+  - `cc77ba1c1ef9c1888ba450bad22597eda67caaf7` regression tests
+  - `d8b1b9c5bb4fd75ba0dfd054b861030cf1fcb1d9` proxy hardening
+  - `6334215a3a99164a588412ea2b0b594b09865917` README modernization note
+  - This evidence file was updated again after these commits; refer to Git history for final SHA.
 
 ## Base44 vs. challenge contributions
 | Area | Provenance |
