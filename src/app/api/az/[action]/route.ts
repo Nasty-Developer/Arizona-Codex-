@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { actionPayload } from "@/lib/api/action-payload";
 
 /**
  * Server-side proxy to the Arizona API.
@@ -16,11 +17,15 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ac
   const { action } = await context.params;
   if (!action) return NextResponse.json({ ok: false, error: { code: "bad_request", message: "Missing action" } }, { status: 400 });
 
-  let payload: Record<string, unknown> = {};
+  let raw: unknown;
   try {
-    payload = (await request.json()) as Record<string, unknown>;
+    raw = await request.json();
   } catch {
-    payload = {};
+    return NextResponse.json({ ok: false, error: { code: "bad_request", message: "Expected a JSON object." } }, { status: 400 });
+  }
+  const payload = actionPayload(action, raw);
+  if (!payload) {
+    return NextResponse.json({ ok: false, error: { code: "bad_request", message: "Invalid action or JSON payload." } }, { status: 400 });
   }
 
   const token = request.cookies.get(COOKIE)?.value;
@@ -34,7 +39,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ac
         "x-forwarded-for": request.headers.get("x-forwarded-for") ?? "0.0.0.0",
         ...(token ? { "x-arizona-session": token } : {}),
       },
-      body: JSON.stringify({ action, ...payload }),
+      body: JSON.stringify(payload),
       cache: "no-store",
     });
   } catch {
