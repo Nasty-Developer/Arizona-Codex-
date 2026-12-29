@@ -89,7 +89,7 @@ If the target URL remains a placeholder, check the Vercel project's Git link, fr
 
 - The older backend returns verification/reset tokens to API clients in the absence of a mail service; do **not** invite actual customer onboarding until proper verification is deployed.
 - Password derivation was reported at 100,000 PBKDF2 iterations; review against current auth security guidance.
-- Session-bearing mutations lack explicit CSRF origin verification (SameSite=Lax is not a complete control).
+- The challenge Next.js proxy now rejects mismatched browser Origin and cross-site Fetch Metadata on mutations. Requests with no Origin remain allowed for server clients; this is **not** a full CSRF solution or a substitute for a backend token strategy.
 - The Base44 backend enforces booking ownership but does not fully validate legal booking status transitions server-side.
 - Existing Base44 database read quota is reported at **70 entity reads/minute per app**. Public cache is a mitigation, not proof of 1,000-user capacity.
 - Booking conflicts are checked in application code, not protected by a PostgreSQL unique constraint or serializable transaction.
