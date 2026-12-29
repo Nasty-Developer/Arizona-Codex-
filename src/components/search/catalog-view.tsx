@@ -67,7 +67,7 @@ export function CatalogView({ mode, query, data, categories, activeCategory, sor
           </div>
           {results.length === 0 ? (
             <div className="mt-4"><EmptyState icon={PackageSearch} title="No matching listings" body="Try another search, city or category. You can also clear your filters and browse all listings." action={<Link href={clearHref} className="mt-2 inline-flex h-10 items-center rounded-lg border border-line px-4 text-sm font-medium text-accent">Clear filters</Link>} /></div>
-          ) : <ul className="mt-4 grid gap-4 min-[480px]:grid-cols-2 xl:grid-cols-3">{results.map((listing, index) => <li key={listing.id} className="min-w-0"><ListingCard listing={listing} eager={index < 3} /></li>)}</ul>}
+          ) : <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">{results.map((listing, index) => <li key={listing.id} className="min-w-0"><ListingCard listing={listing} eager={index < 3} /></li>)}</ul>}
           {data.page_count > 1 ? <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-2">{Array.from({ length: data.page_count }, (_, index) => index + 1).map(page => {
             const params = new URLSearchParams(searchParams); if (page === 1) params.delete("page"); else params.set("page", String(page)); const qs = params.toString();
             return <Link key={page} href={qs ? `${basePath}?${qs}` : basePath} aria-current={page === data.page ? "page" : undefined} className={cn("inline-flex size-10 items-center justify-center rounded-lg border text-sm font-medium", page === data.page ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-ink-soft")}>{page}</Link>;

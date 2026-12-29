@@ -71,7 +71,7 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>Arizona · Founded by Tanvi Tapase.</p>
-          <p>Privacy and terms pages are placeholders pending legal review.</p>
+          <p><Link href="/image-credits" className="hover:underline">Photography credits</Link> · Privacy and terms pending legal review.</p>
         </div>
       </div>
     </footer>
