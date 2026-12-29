@@ -99,6 +99,9 @@ export default async function PartnerDashboardPage() {
                 <Link href="/partner/requests" className="inline-flex h-9 items-center rounded-full border border-line px-3 text-[12.5px] font-medium text-ink-soft">
                   Requests
                 </Link>
+                <Link href="/partner/settings" className="inline-flex h-9 items-center rounded-full border border-line px-3 text-[12.5px] font-medium text-ink-soft">
+                  Edit business profile
+                </Link>
               </div>
             </article>
           ))}
