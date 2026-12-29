@@ -1,133 +1,103 @@
-# Arizona — Phase 1 frontend prototype
+# Arizona — One Place
 
-A clickable marketplace frontend for **Arizona** ("Everything you need. One place.") built to the
-Phase 1 frontend specification. Everything is synthetic: no backend, no payments, no real users.
-All state lives in `localStorage` under the `arizona.*` namespace.
+**A unified marketplace for local businesses, services, products and professional opportunities.**
 
-- Live preview: https://arizona-demo.vercel.app
-- Stack: Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4 · lucide-react
-- Type: Plus Jakarta Sans, self-hosted at build time through `next/font`
-- Tests: Vitest (70 unit tests)
+- Challenge: GeeksforGeeks × OpenAI Build with Codex Challenge
+- Source: https://github.com/Nasty-Developer/Arizona-Codex-
+- Intended production: https://arizonaprojectcodex.vercel.app/
+- Historical, separate demo: https://arizona-demo.vercel.app/ (do not modify)
+- [Engineering architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [Roadmap](docs/ROADMAP.md) · [Evidence pack](docs/CODEX-EVIDENCE-PACK.md)
 
-## Local setup
+> **Release status:** This README documents the GitHub source tree; it does not independently assert that a given commit has reached the target Vercel domain. Verify the deployment with `node scripts/verify-production.mjs` and the GitHub Actions smoke workflow. Do not describe sandbox payments as real or synthetic listings as verified businesses.
 
-```bash
-npm install        # Node 20+ (built and deployed on Node 22)
-npm run dev        # http://localhost:3000
-```
+## Current architecture
 
-| Command | What it does |
+| Component | Implementation |
 | --- | --- |
-| `npm run dev` | Development server with hot reload |
-| `npm run build` | Production build (all routes prerendered or server-rendered) |
-| `npm start` | Serve the production build |
-| `npm run lint` | ESLint (`eslint-config-next`) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest unit suite, 70 tests |
-| `npm run test:watch` | Vitest in watch mode |
+| Web | Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4 |
+| Branding | Existing Arizona logo, Plus Jakarta Sans, light/dark theme and reusable marketplace UI |
+| API gateway | Same-origin `POST /api/az/[action]` Next.js handler with HttpOnly session cookie |
+| Business API | Existing Base44 `functions/arizonaApi.ts` Deno function |
+| Storage | Base44 managed document entities, **not PostgreSQL/Supabase** |
+| Authentication | Existing first-party password/session implementation, **not Firebase** |
+| Public reads | Cached server-side catalogue adapter (`src/lib/data/catalog.ts`) |
+| Automation | GitHub Actions CI + read-only production smoke checks |
 
-Package manager: **npm** (`package-lock.json` is committed).
+The original Base44-associated backend and UI were imported before this challenge work. Challenge contributions are itemized in the [evidence pack](docs/CODEX-EVIDENCE-PACK.md); no claim is made that Codex generated the original marketplace.
 
-## Architecture
+## User journeys in the source tree
 
-```
-src/
-  app/                     Route segments (App Router). Pages are thin; views hold the UI.
-  components/
-    layout/                Header, mobile tab bar, footer, search field, theme toggle, demo banner
-    home/                  Homepage sections (hero, categories, nearby, collections, FAQ…)
-    search/                Discover/search view, filter panel, result grid and list
-    listings/              Shared listing cards, detail shell, save button, review list
-    account/               Saved, cart, orders, requests, messages, settings, help views
-    partner/               Partner marketing page, 6-step registration wizard, dashboard
-    admin/                 Admin overview, applications, listings, requests, reports
-    assistant/             Local "assistant" panel (rule-based, no network calls)
-    ui/                    Buttons, inputs, badges, dialogs, toasts, empty states, skeletons
-  lib/
-    fixtures/              Synthetic catalogue: listings, categories, cities, mobility, orders
-    store/demo-store.tsx   Single React context: theme, city, saved, cart, requests, admin state
-    search.ts              Pure filter/parse/serialize/facet helpers (unit tested)
-    status.ts              Application, listing and request state machines (unit tested)
-    repo/                  Read helpers that join fixtures with demo state
-    assistant.ts           Rule-based intent matching for the assistant panel
-```
+- **Customer:** browse categories, universal search and filters, business detail and offerings; register and sign in; request a booking; view booking history, saved businesses and notifications. The challenge branch additionally adds an authenticated *cancel booking* control using `booking.updateStatus`.
+- **Provider:** submit a business for moderation, create offerings, view owned businesses, bookings and enquiries, respond to enquiries. The challenge branch adds *confirm / decline / complete / no-show / cancel booking* controls, offering price and active-status editing, and a persistent business profile editor.
+- **Administrator:** review pending businesses, moderation and dashboard statistics through role-checked backend API.
+- **Demo-only / incomplete:** mobility, some assistant and legacy fixture routes, product checkout, photo uploads, transactional email, payments, and certain opportunity features. These must not be represented as production-ready.
 
-Design rules: one shared `ListingCard` per domain, tokens in `app/globals.css`
-(`--canvas`, `--surface`, `--surface-2`, `--ink`, `--ink-soft`, `--ink-muted`, `--line`,
-`--accent`, `--danger`, `--success`, `--warning`), light and dark palettes, `prefers-reduced-motion`
-respected, no hover-only functionality.
+Bookings and profile updates go through server-validated API actions and persist in Base44. Frontend button state is never the authorization boundary; the backend checks ownership. Booking transitions are constrained in the new UI; the legacy Base44 backend still requires stronger server-enforced transition validation.
 
-## Demo data and reset
+## Install, run and test
 
-Fixtures are imported statically, so the first paint already contains results (no loading flash).
-Any change you make as a demo user (saved items, cart, requests, partner applications, admin
-decisions) is written to `localStorage`. To start clean:
-
-- Use **Reset demo data** in the demo banner, or
-- Run `localStorage.clear()` in the browser console, or
-- Open the site in a private window.
-
-## Theme tokens and assets
-
-- Colour, radius, shadow and motion tokens: `src/app/globals.css` (`@theme` block plus the
-  `[data-theme="dark"]` overrides).
-- Logo: `public/brand/infinite-a.png` (supplied by the founder) and the derived favicon
-  `src/app/icon.png`. Category and listing imagery are CSS gradient placeholders with a glyph, so
-  the prototype ships no stock photography.
-
-## Environment variables
-
-None are required. `.env.example` documents the optional names only; no secrets are committed.
-
-## Deployment
-
-The project builds as a standard Next.js app and deploys to Vercel with no configuration:
-
-1. `vercel link` (project `arizona`), or import the repository in the Vercel dashboard.
-2. Framework preset **Next.js**, build `next build`, install `npm install`, Node 22.
-3. Deploy a preview first; promote to production only with the founder's explicit approval.
-
-Current preview: https://arizona-demo.vercel.app (Vercel project `arizona`, team `tanustore`).
-
-## Known limitations (Phase 1)
-
-- No backend, auth, payments or email. Every submission is local demo state.
-- Search, filters and pagination run in memory over ~40 fixture listings.
-- Admin and partner areas are open demo screens; there is no role enforcement yet.
-- `robots.txt` disallows crawling on purpose: the content is synthetic. Preview deployments also
-  carry Vercel's `x-robots-tag: noindex`.
-- Images are CSS placeholders, not photographs.
-
-
----
-
-## December 29, 2026 — challenge integration note
-
-**Important:** The original README above describes the older Phase 1 demo. The current source tree also includes a Base44-hosted backend and server-backed pages. See [architecture](docs/ARCHITECTURE.md), [production integration report](docs/production-report.md), [engineering instructions](AGENTS.md), and [challenge evidence pack](docs/CODEX-EVIDENCE-PACK.md).
-
-### What exists versus what is proposed
-
-- The current deployed backend is a Base44 Deno function with a Base44-managed document database, with a Next.js API proxy. Supabase and Firebase are **not integrated**.
-- Earlier reports document accounts, listing search, inquiries, bookings, admin approval and partner tools. Those are inherited, not new work from this challenge.
-- Challenge-specific code adds action-routing validation plus regression tests, documentation and automated GitHub checks. See the isolated branch and PR for exact commits.
-- Real verification email, third-party payments, product checkout, uploads and relational booking transactions are not production-ready. Do not submit real user/customer data or collect real payments in the challenge prototype.
-
-### Reproduce quality gates
+Requirements: Node.js 22 and npm (use committed `package-lock.json`).
 
 ```bash
+git clone https://github.com/Nasty-Developer/Arizona-Codex-.git
+cd Arizona-Codex-
 npm ci
+npm run dev
+```
+
+Open http://localhost:3000.
+
+```bash
 npm run lint
 npm run typecheck
 npm test
 npm run build
+npm start
 ```
 
-GitHub Actions runs the same gates. The state-changing E2E scripts are intentionally omitted from CI until an isolated seeded backend is authorized; running them against a production database would create accounts, bookings and approvals.
+All five quality steps run in `.github/workflows/ci.yml` on pull requests and pushes to `main`. CI uses `npm ci` and does not require production credentials.
 
-### Deployment safety
+### Read-only production verification
 
-Use a preview deployment tied to the PR commit first; confirm the project's Vercel Git integration and environment configuration. Do not assume pushing to GitHub automatically updates `https://arizonaprojectcodex.vercel.app/`. Do not change the previously deployed `arizona-demo.vercel.app` project without explicit approval. See [roadmap](docs/ROADMAP.md) for the manual acceptance checklist.
+```bash
+BASE=https://arizonaprojectcodex.vercel.app node scripts/verify-production.mjs
+```
 
-### Provenance
+The smoke script reads the homepage, categories, login page, and the catalogue API. It does **not** create accounts, bookings, payments, or listings. `.github/workflows/production-smoke.yml` runs on pushes to `main` and by manual dispatch.
 
-Arizona branding, the original user interface, the Base44-integrated backend and historical reports predate this challenge branch. New changes are identified in the [evidence pack](docs/CODEX-EVIDENCE-PACK.md). Codex model traces and token telemetry are not claimed when not available.
+### State-changing E2E suites — staging only
+
+`node scripts/api-e2e.mjs` and `BASE=<staging-url> node scripts/web-e2e.mjs` use seeded credentials and create/approve test records. Never execute them against live customer data without an explicitly isolated staging backend. Historical results are retained in `docs/production-report.md`; they are not the current CI output.
+
+## Environment and external services
+
+The current server transport uses an existing Base44 API endpoint when `ARIZONA_API_URL` is unset; production environments can override it with a **server-only** variable. An authorized migration may later introduce:
+
+- `SUPABASE_URL` / Supabase service key for PostgreSQL (not active).
+- Firebase Admin project credentials for token verification (not active).
+- Transactional email, object storage and an approved payment provider (not active).
+
+The names in `.env.example` are placeholders, **not a configured Supabase or Firebase integration**. Do not commit `.env`, Vercel tokens, service-role credentials, production data or customer records. Never prefix a private key with `NEXT_PUBLIC_`.
+
+## Deployment and rollback
+
+The authorized challenge domain is **https://arizonaprojectcodex.vercel.app/**. Use the existing connected Vercel project and repository; do not create an alternate project or change the separate demo. Verify that Vercel successfully built the exact commit from `main` and that `production-smoke` passed before marking the release complete.
+
+If the target URL remains a placeholder, check the Vercel project's Git link, framework root, branch, build logs and domain alias. The GitHub repo itself cannot conclusively prove which Vercel project owns the alias.
+
+## Known security and scale limits
+
+- The older backend returns verification/reset tokens to API clients in the absence of a mail service; do **not** invite actual customer onboarding until proper verification is deployed.
+- Password derivation was reported at 100,000 PBKDF2 iterations; review against current auth security guidance.
+- Session-bearing mutations lack explicit CSRF origin verification (SameSite=Lax is not a complete control).
+- The Base44 backend enforces booking ownership but does not fully validate legal booking status transitions server-side.
+- Existing Base44 database read quota is reported at **70 entity reads/minute per app**. Public cache is a mitigation, not proof of 1,000-user capacity.
+- Booking conflicts are checked in application code, not protected by a PostgreSQL unique constraint or serializable transaction.
+- Payments are sandbox-only. Existing records tagged as samples must remain visibly synthetic.
+- Supabase migration, Firebase cutover, real email, photos and real commerce need explicit service configuration, staging tests and owner approval.
+
+See `docs/DATABASE.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` for migration and risk detail.
+
+## Contributing and evidence integrity
+
+See [AGENTS.md](AGENTS.md) for engineering rules. Keep PRs focused, run the quality gates, report actual test results, and update the [Codex Evidence Pack](docs/CODEX-EVIDENCE-PACK.md) with observed commits, tool calls, timestamps where available and honest Base44-versus-new-work attribution. Codex-specific token usage and reasoning effort are **unavailable unless the execution environment actually provides them**.
