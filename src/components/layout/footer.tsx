@@ -42,13 +42,13 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
 
 export function Footer() {
   return (
-    <footer className="mt-12 border-t border-line bg-surface/60">
-      <div className="container-page py-12">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
-          <div>
+    <footer className="mt-8 border-t border-line bg-surface/60">
+      <div className="container-page pt-10 pb-24 md:pb-10">
+        <div className="grid grid-cols-2 gap-6 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div className="col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-3 max-w-xs text-sm text-ink-muted">
-              Everything you need. One place. Local businesses, services and products with catalogue browsing and booking requests.
+              Everything you need. One place.
             </p>
             <p className="mt-4 max-w-xs text-xs text-ink-muted">
               Sample records are labelled. Payments are not collected.
@@ -56,11 +56,11 @@ export function Footer() {
           </div>
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h2 className="text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{column.title}</h2>
-              <ul className="mt-3 space-y-2">
+              <h2 className="text-sm font-semibold tracking-[0.14em] text-ink-muted uppercase">{column.title}</h2>
+              <ul className="mt-2">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-ink-soft transition-colors hover:text-ink">
+                    <Link href={link.href} className="inline-flex min-h-11 items-center text-sm text-ink-soft transition-colors hover:text-ink">
                       {link.label}
                     </Link>
                   </li>

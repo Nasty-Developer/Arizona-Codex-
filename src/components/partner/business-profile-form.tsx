@@ -54,25 +54,25 @@ export function BusinessProfileForm({ business }: { business: EditableBusiness }
     <form onSubmit={(event) => void save(event)} className="space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-e1">
       <h2 className="text-[15px] font-bold text-ink">{business.name}</h2>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-[12px] font-medium text-ink">Business name
-          <input className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3 text-[13px]" required minLength={2} maxLength={120} value={name} onChange={e => setName(e.target.value)} />
+        <label className="text-sm font-medium text-ink">Business name
+          <input className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm" required minLength={2} maxLength={120} value={name} onChange={e => setName(e.target.value)} />
         </label>
-        <label className="text-[12px] font-medium text-ink">Service area
-          <input className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3 text-[13px]" maxLength={80} value={area} onChange={e => setArea(e.target.value)} />
+        <label className="text-sm font-medium text-ink">Service area
+          <input className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm" maxLength={80} value={area} onChange={e => setArea(e.target.value)} />
         </label>
-        <label className="text-[12px] font-medium text-ink sm:col-span-2">Address
-          <input className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3 text-[13px]" required minLength={5} maxLength={300} value={address} onChange={e => setAddress(e.target.value)} />
+        <label className="text-sm font-medium text-ink sm:col-span-2">Address
+          <input className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm" required minLength={5} maxLength={300} value={address} onChange={e => setAddress(e.target.value)} />
         </label>
-        <label className="text-[12px] font-medium text-ink">Contact phone
-          <input className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3 text-[13px]" type="tel" maxLength={30} value={phone} onChange={e => setPhone(e.target.value)} />
+        <label className="text-sm font-medium text-ink">Contact phone
+          <input className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm" type="tel" maxLength={30} value={phone} onChange={e => setPhone(e.target.value)} />
         </label>
-        <label className="text-[12px] font-medium text-ink sm:col-span-2">Description
-          <textarea className="mt-1 min-h-28 w-full rounded-xl border border-line bg-surface px-3 py-2 text-[13px]" required minLength={30} maxLength={2000} value={description} onChange={e => setDescription(e.target.value)} />
+        <label className="text-sm font-medium text-ink sm:col-span-2">Description
+          <textarea className="mt-1 min-h-28 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm" required minLength={30} maxLength={2000} value={description} onChange={e => setDescription(e.target.value)} />
         </label>
       </div>
-      {error && <p role="alert" className="text-[12px] text-danger">{error}</p>}
-      {message && <p role="status" className="text-[12px] text-success">{message}</p>}
-      <button type="submit" disabled={busy} className="min-h-10 rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink disabled:opacity-60">
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+      {message && <p role="status" className="text-sm text-success">{message}</p>}
+      <button type="submit" disabled={busy} className="min-h-11 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink disabled:opacity-60">
         {busy ? "Saving…" : "Save profile"}
       </button>
     </form>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { BrandIntro } from "@/components/brand/brand-intro";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
@@ -31,14 +32,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfcfe" },
+    { media: "(prefers-color-scheme: light)", color: "#fffaf2" },
     { media: "(prefers-color-scheme: dark)", color: "#080f20" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-const THEME_SCRIPT = `(function(){try{var raw=localStorage.getItem('arizona.demo.v1');var theme='system';if(raw){var parsed=JSON.parse(raw);if(parsed&&parsed.theme){theme=parsed.theme;}}var dark=theme==='dark'||(theme!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
+const THEME_SCRIPT = `(function(){try{if(!sessionStorage.getItem("arizona.intro.v1")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="start";var raw=localStorage.getItem('arizona.demo.v1');var theme='system';if(raw){var parsed=JSON.parse(raw);if(parsed&&parsed.theme){theme=parsed.theme;}}var dark=theme==='dark'||(theme!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh">
         <Providers>
+          <BrandIntro />
           <a href="#main" className="skip-link">
             Skip to content
           </a>

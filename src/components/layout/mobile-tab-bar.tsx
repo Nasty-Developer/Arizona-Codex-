@@ -21,7 +21,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <ul className="grid grid-cols-5">
         {TABS.map((tab) => {
@@ -35,11 +35,11 @@ export function MobileTabBar() {
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
-                  active ? "text-ink" : "text-ink-muted",
+                  "relative flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
+                  active ? "text-accent font-bold" : "text-ink-muted",
                 )}
               >
-                <Icon className="size-5" aria-hidden="true" />
+                <Icon className="size-[22px]" aria-hidden="true" />
                 {tab.label}
                 {badge > 0 ? (
                   <span className="absolute right-1/4 top-2 inline-flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-semibold leading-4 text-accent-ink">

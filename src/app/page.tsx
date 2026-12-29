@@ -21,27 +21,27 @@ const FAQ = [
 export default async function HomePage() {
   const [categoryList, featured] = await Promise.all([categories(), featuredListings(12)]);
   const ordered = [...featured].sort((a, b) => Number(Boolean(a.isSample)) - Number(Boolean(b.isSample)));
-  const sampleCount = ordered.filter(listing => listing.isSample).length;
+
   return (
     <>
       <Hero categories={categoryList.map(({ slug, name, icon }) => ({ slug, name, icon }))} />
-      <section aria-labelledby="featured-heading" className="container-page py-6 sm:py-8">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
-          <h2 id="featured-heading" className="text-xl font-bold text-ink sm:text-2xl">Explore the marketplace</h2>
-          <Link href="/discover" className="row-span-2 inline-flex items-center justify-self-end gap-1.5 whitespace-nowrap rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-accent hover:border-accent">View all <ArrowRight className="size-4" aria-hidden="true" /></Link>
-          <p className="text-sm text-ink-muted">Browse businesses across cities{sampleCount > 0 ? " · sample listings are labelled" : ""}.</p>
+      <section aria-labelledby="featured-heading" className="container-page pt-4 pb-6">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="featured-heading" className="text-lg font-bold text-ink sm:text-2xl">Explore the marketplace</h2>
+          <Link href="/discover" className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg text-sm font-semibold text-accent hover:border-accent">View all <ArrowRight className="size-4" aria-hidden="true" /></Link>
+
         </div>
         {ordered.length === 0 ? (
           <div className="mt-5"><EmptyState icon={Store} title="No listings available" body="Try browsing the catalogue again, or register a business for approval." action={<Link href="/partner/register" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">List a business</Link>} /></div>
         ) : (
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="listing-strip mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {ordered.map((listing, index) => <li key={listing.id} className="min-w-0"><ListingCard listing={listing} eager={index === 0} /></li>)}
           </ul>
         )}
       </section>
       <section aria-labelledby="partner-heading" className="container-page py-7">
         <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between">
-          <div><h2 id="partner-heading" className="text-xl font-bold text-ink">Bring your business to Arizona</h2><p className="mt-1 max-w-lg text-sm text-ink-muted">Create a listing, manage offerings and receive booking requests. Payments are not collected yet.</p></div>
+          <div><h2 id="partner-heading" className="text-xl font-bold text-ink">Bring your business to Arizona</h2><p className="mt-1 max-w-lg text-base text-ink-muted">Create a listing, manage offerings and receive booking requests. Payments are not collected yet.</p></div>
           <div className="flex flex-wrap gap-2"><Link href="/partner/register" className="rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-accent-ink">List your business</Link><Link href="/partner" className="rounded-lg border border-line px-4 py-3 text-sm font-semibold text-ink-soft">Partner information</Link></div>
         </div>
       </section>

@@ -26,11 +26,11 @@ export function ReplyForm({ enquiryId }: { enquiryId: string }) {
         router.refresh();
       }}
     >
-      <input name="response" required minLength={2} placeholder="Write a reply" className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface px-3 text-[13px] text-ink" />
-      <button type="submit" disabled={busy} className="inline-flex h-9 items-center rounded-full bg-accent px-3 text-[12.5px] font-semibold text-accent-ink disabled:opacity-60">
+      <input name="response" required minLength={2} placeholder="Write a reply" className="h-11 min-w-0 flex-1 rounded-full border border-line bg-surface px-3 text-sm text-ink" />
+      <button type="submit" disabled={busy} className="inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink disabled:opacity-60">
         {busy ? "Sending…" : "Reply"}
       </button>
-      {error ? <p role="alert" className="w-full text-[12px] text-danger">{error}</p> : null}
+      {error ? <p role="alert" className="w-full text-sm text-danger">{error}</p> : null}
     </form>
   );
 }

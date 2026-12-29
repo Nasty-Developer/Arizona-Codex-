@@ -11,7 +11,7 @@ import { categoryHref, searchHref } from "@/lib/search-navigation";
 import { useMarketplaceSearch } from "./search-context";
 
 export function SearchField({
-  initialQuery = "", placeholder = "Search services, shops, and more", className, autoFocus = false,
+  initialQuery = "", placeholder = "Search Arizona", className, autoFocus = false,
   onSearched, primary = false, label = "Search Arizona",
 }: {
   initialQuery?: string; placeholder?: string; className?: string; autoFocus?: boolean;
@@ -89,9 +89,9 @@ export function SearchField({
     <form ref={formRef} role="search" aria-label={label} onSubmit={submit}
       data-primary-search={primary ? "" : undefined}
       onBlur={event => { if (!event.relatedTarget || !formRef.current?.contains(event.relatedTarget as Node)) { setOpen(false); setActive(-1); } }}
-      className={cn("relative w-full min-w-0 text-left", className)}>
-      <div className={cn("flex min-w-0 items-center gap-2 rounded-xl border border-line-strong bg-surface p-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15", primary ? "h-14 shadow-e1 sm:h-16" : "h-11")}>
-        <Search className="ml-2 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
+      className={cn("relative w-full min-w-0 text-left focus-within:z-30", className)}>
+      <div className={cn("search-box flex min-w-0 items-center gap-2 rounded-xl border border-line-strong bg-surface p-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15", primary ? "h-[58px] shadow-e2 sm:h-16" : "h-14")}>
+        <Search className="search-icon ml-1 size-5 shrink-0 text-ink-muted" aria-hidden="true" />
         <label htmlFor={id} className="sr-only">{label}</label>
         <input id={id} ref={inputRef} type="search" role="combobox" aria-autocomplete="list"
           aria-expanded={isOpen} aria-controls={isOpen ? `${id}-options` : undefined}
@@ -99,12 +99,12 @@ export function SearchField({
           aria-keyshortcuts="/" value={value} autoFocus={autoFocus} onFocus={() => { setOpen(true); setActive(-1); }}
           onChange={event => { setQuery(event.target.value); setOpen(true); setActive(-1); }} onKeyDown={onKeyDown}
           placeholder={placeholder} autoComplete="off"
-          className={cn("min-w-0 flex-1 bg-transparent px-1 text-ink outline-none placeholder:text-ink-muted focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden", primary ? "text-base" : "text-sm")} />
-        {value ? <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setActive(-1); inputRef.current?.focus(); }} className="grid size-9 shrink-0 place-items-center rounded-md text-ink-muted hover:bg-surface-2"><X className="size-4" aria-hidden="true" /></button> : null}
-        <button type="submit" className={cn("shrink-0 rounded-lg bg-accent px-3 font-semibold text-accent-ink hover:bg-accent-hover", primary ? "h-full px-4 text-sm sm:px-6" : "h-8 text-xs")}>Search</button>
+          className={cn("min-w-0 flex-1 bg-transparent px-1 text-ink outline-none placeholder:text-ink-muted focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden", "text-base")} />
+        {value ? <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setActive(-1); inputRef.current?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-md text-ink-muted hover:bg-surface-2"><X className="size-4" aria-hidden="true" /></button> : null}
+        <button type="submit" className={cn("shrink-0 rounded-lg bg-accent px-3 font-semibold text-accent-ink hover:bg-accent-hover", primary ? "h-full px-4 text-sm sm:px-6" : "h-11 text-sm")}>Search</button>
       </div>
       {open ? (
-        <div className="absolute inset-x-0 top-full z-50 mt-2 rounded-xl border border-line bg-surface p-2 shadow-e3">
+        <div className="absolute inset-x-0 top-full z-50 max-h-[45dvh] overflow-y-auto mt-2 rounded-xl border border-line bg-surface p-2 shadow-e3">
           <div className="flex items-center justify-between px-2 py-1 text-xs font-medium text-ink-muted">
             <span>{term ? "Matching categories and searches" : "Search suggestions"}</span>
             {recent.length ? <button type="button" className="rounded p-1 text-accent hover:underline" onClick={() => { clearRecentSearches(); setActive(-1); }}>Clear recent</button> : null}
@@ -113,7 +113,7 @@ export function SearchField({
             {options.map((option, index) => (
               <li key={`${option.kind}-${option.title}`} id={`${id}-option-${index}`} role="option" aria-selected={index === active}
                 onMouseDown={event => event.preventDefault()} onClick={() => choose(index)}
-                className={cn("flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm text-ink-soft hover:bg-surface-2", index === active && "bg-accent-soft text-ink")}>
+                className={cn("flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm text-ink-soft hover:bg-surface-2", index === active && "bg-accent-soft text-ink")}>
                 {option.kind === "recent" ? <Clock3 className="size-4 shrink-0" aria-hidden="true" /> : <CategoryIcon name={option.icon} className="size-4 shrink-0" />}
                 <span className="min-w-0 flex-1 truncate">{option.title}</span><ArrowUpRight className="size-3.5 shrink-0 text-ink-muted" aria-hidden="true" />
               </li>

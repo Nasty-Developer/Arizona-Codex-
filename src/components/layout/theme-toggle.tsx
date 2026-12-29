@@ -52,11 +52,11 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
               announce(`${option.label} theme applied`);
             }}
             className={cn(
-              "inline-flex size-8 items-center justify-center rounded-full transition-colors",
+              "inline-flex size-11 items-center justify-center rounded-full transition-colors",
               active ? "bg-surface text-ink shadow-e1" : "text-ink-muted hover:text-ink",
             )}
           >
-            <Icon className="size-3.5" aria-hidden="true" />
+            <Icon className="size-4" aria-hidden="true" />
           </button>
         );
       })}

@@ -65,23 +65,23 @@ export function BookingForm({
   if (confirmation) {
     return (
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-e1">
-        <p className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink">
+        <p className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
           <CheckCircle2 className="size-4 text-success" aria-hidden="true" />
           Request sent
         </p>
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {businessName} has been notified. Your reference is{" "}
-          <span className="font-mono text-[12px] font-semibold text-ink">{confirmation}</span>. You can follow the status
+          <span className="font-mono text-sm font-semibold text-ink">{confirmation}</span>. You can follow the status
           from your account.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/account" className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink">
+          <Link href="/account" className="inline-flex h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
             View my bookings
           </Link>
           <button
             type="button"
             onClick={() => setConfirmation(null)}
-            className="inline-flex h-10 items-center rounded-full border border-line px-4 text-[13px] font-medium text-ink-soft hover:text-ink"
+            className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-medium text-ink-soft hover:text-ink"
           >
             Book another slot
           </button>
@@ -92,13 +92,13 @@ export function BookingForm({
 
   return (
     <form onSubmit={submit} className="rounded-2xl border border-line bg-surface p-5 shadow-e1">
-      <p className="flex items-center gap-2 text-[13px] font-semibold text-ink">
+      <p className="flex items-center gap-2 text-sm font-semibold text-ink">
         <CalendarClock className="size-4 text-accent" aria-hidden="true" />
         Request a booking
       </p>
 
       {!signedIn ? (
-        <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           <Link href="/login" className="font-medium text-accent underline-offset-2 hover:underline">
             Sign in
           </Link>{" "}
@@ -109,7 +109,7 @@ export function BookingForm({
           to request a booking. It takes a minute.
         </p>
       ) : !emailVerified ? (
-        <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           Verify your email address to unlock bookings.{" "}
           <Link href="/verify" className="font-medium text-accent underline-offset-2 hover:underline">
             Resend verification
@@ -119,11 +119,11 @@ export function BookingForm({
         <div className="mt-3 space-y-3">
           {offerings.length > 0 ? (
             <label className="block">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Service</span>
+              <span className="text-sm font-semibold text-ink-muted">Service</span>
               <select
                 value={offeringId}
                 onChange={(event) => setOfferingId(event.target.value)}
-                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
               >
                 {offerings.map((offering) => (
                   <option key={offering.id} value={offering.id}>
@@ -136,49 +136,49 @@ export function BookingForm({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Date and time</span>
+              <span className="text-sm font-semibold text-ink-muted">Date and time</span>
               <input
                 type="datetime-local"
                 value={slot}
                 min={new Date().toISOString().slice(0, 16)}
                 onChange={(event) => setSlot(event.target.value)}
                 required
-                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
               />
             </label>
             <label className="block">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">People</span>
+              <span className="text-sm font-semibold text-ink-muted">People</span>
               <input
                 type="number"
                 min={1}
                 max={50}
                 value={partySize}
                 onChange={(event) => setPartySize(Number(event.target.value))}
-                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink"
               />
             </label>
           </div>
 
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Notes (optional)</span>
+            <span className="text-sm font-semibold text-ink-muted">Notes (optional)</span>
             <textarea
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
               rows={3}
               maxLength={1000}
               placeholder="Anything the business should know"
-              className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-[13px] text-ink"
+              className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
             />
           </label>
 
           {selected ? (
-            <p className="text-[12px] text-ink-muted">
+            <p className="text-sm text-ink-muted">
               {inr(selected.price_inr)} {selected.price_unit}
               {selected.duration_min ? ` · about ${selected.duration_min} minutes` : ""} · 2% platform commission is recorded in sandbox mode
             </p>
           ) : null}
 
-          {error ? <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-[12.5px] text-danger">{error}</p> : null}
+          {error ? <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p> : null}
 
           <Button type="submit" disabled={busy} className="w-full">
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
@@ -216,20 +216,20 @@ export function EnquiryForm({ businessId, signedIn }: { businessId: string; sign
 
   return (
     <form onSubmit={submit} className="rounded-2xl border border-line bg-surface p-5 shadow-e1">
-      <p className="flex items-center gap-2 text-[13px] font-semibold text-ink">
+      <p className="flex items-center gap-2 text-sm font-semibold text-ink">
         <Send className="size-4 text-accent" aria-hidden="true" />
         Ask a question
       </p>
       {!signedIn ? (
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           <Link href="/login" className="font-medium text-accent underline-offset-2 hover:underline">
             Sign in
           </Link>{" "}
           to message this business. Their reply lands in your account.
         </p>
       ) : sent ? (
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
-          Sent. Reference <span className="font-mono text-[12px] font-semibold text-ink">{sent}</span>. The business reply
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          Sent. Reference <span className="font-mono text-sm font-semibold text-ink">{sent}</span>. The business reply
           appears in your notifications.
         </p>
       ) : (
@@ -242,9 +242,9 @@ export function EnquiryForm({ businessId, signedIn }: { businessId: string; sign
             maxLength={2000}
             required
             placeholder="What would you like to know?"
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-[13px] text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
-          {error ? <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-[12.5px] text-danger">{error}</p> : null}
+          {error ? <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p> : null}
           <Button type="submit" variant="outline" disabled={busy} className="w-full">
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             {busy ? "Sending" : "Send enquiry"}

@@ -28,3 +28,12 @@ All photographs below were downloaded from their verified Pexels source IDs on 3
 | vesu-plumbing-co | [Pexels photo 16509869](https://www.pexels.com/photo/close-up-of-man-using-a-spanner-16509869/) |
 
 Local assets are stored under `public/marketplace-photos/v1/`. Each has 320×200, 480×300 and 800×500 variants. Change the version path if a photo is replaced, because the path is immutable-cached. Never reuse stock photography as an actual business identity, and never replace sample data or provenance without explicit owner approval.
+
+### Brand refresh additions
+
+Locally resized and encoded using the same Pexels license and source-credit policy.
+- [Artisan at a pottery wheel](https://www.pexels.com/photo/hands-of-potter-making-clay-pot-16272009/)
+- [Neighbourhood cafe](https://www.pexels.com/photo/cozy-cafe-interior-with-natural-light-and-plants-31133774/)
+- [Dining](https://www.pexels.com/photo/delicious-indian-curry-in-creamy-sauce-with-naan-33430557/)
+
+The navigation ribbon and favicon derive from the original founder-supplied Infinite A PNG.

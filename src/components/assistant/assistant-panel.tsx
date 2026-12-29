@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { answer, EXAMPLE_PROMPTS } from "@/lib/assistant";
 import { categoryName } from "@/lib/fixtures/categories";
@@ -25,7 +24,7 @@ export function AssistantPanel({ open, onOpenChange }: { open: boolean; onOpenCh
       open={open}
       onOpenChange={onOpenChange}
       title="Arizona Assistant preview"
-      description="Deterministic demo matching, not a language model. No AI service is called and nothing you type leaves this browser tab."
+      description="This preview matches your words to sample listings on this device."
       size="lg"
     >
       <div className="space-y-4">
@@ -109,8 +108,7 @@ export function AssistantPanel({ open, onOpenChange }: { open: boolean; onOpenCh
           </div>
         ) : (
           <p className="flex items-center gap-2 text-[12px] text-ink-muted">
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            Type a prompt or pick an example to see deterministic matching.
+            Try one of the examples or describe what you need.
           </p>
         )}
       </div>

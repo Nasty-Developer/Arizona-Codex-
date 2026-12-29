@@ -12,7 +12,7 @@ export function AddOffering({ businessId }: { businessId: string }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center rounded-full border border-line px-3 text-[12.5px] font-medium text-ink-soft">
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-11 items-center rounded-full border border-line px-3 text-sm font-medium text-ink-soft">
         Add a product or service
       </button>
     );
@@ -43,23 +43,23 @@ export function AddOffering({ businessId }: { businessId: string }) {
         router.refresh();
       }}
     >
-      <input name="name" required minLength={2} placeholder="Name" className="h-9 rounded-lg border border-line bg-surface px-2.5 text-[13px] text-ink" />
-      <select name="kind" className="h-9 rounded-lg border border-line bg-surface px-2 text-[13px] text-ink">
+      <input name="name" required minLength={2} placeholder="Name" className="h-11 rounded-lg border border-line bg-surface px-2.5 text-sm text-ink" />
+      <select name="kind" className="h-11 rounded-lg border border-line bg-surface px-2 text-sm text-ink">
         <option value="service">Service</option>
         <option value="product">Product</option>
       </select>
-      <input name="price_inr" type="number" min={0} required placeholder="Price (₹)" className="h-9 rounded-lg border border-line bg-surface px-2.5 text-[13px] text-ink" />
-      <input name="price_unit" placeholder="per visit" className="h-9 rounded-lg border border-line bg-surface px-2.5 text-[13px] text-ink" />
-      <input name="duration_min" type="number" min={0} placeholder="Duration (min)" className="h-9 rounded-lg border border-line bg-surface px-2.5 text-[13px] text-ink" />
+      <input name="price_inr" type="number" min={0} required placeholder="Price (₹)" className="h-11 rounded-lg border border-line bg-surface px-2.5 text-sm text-ink" />
+      <input name="price_unit" placeholder="per visit" className="h-11 rounded-lg border border-line bg-surface px-2.5 text-sm text-ink" />
+      <input name="duration_min" type="number" min={0} placeholder="Duration (min)" className="h-11 rounded-lg border border-line bg-surface px-2.5 text-sm text-ink" />
       <div className="flex items-center gap-2">
-        <button type="submit" disabled={busy} className="inline-flex h-9 items-center rounded-full bg-accent px-3 text-[12.5px] font-semibold text-accent-ink disabled:opacity-60">
+        <button type="submit" disabled={busy} className="inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink disabled:opacity-60">
           {busy ? "Saving…" : "Save"}
         </button>
-        <button type="button" onClick={() => setOpen(false)} className="text-[12.5px] text-ink-muted">
+        <button type="button" onClick={() => setOpen(false)} className="text-sm text-ink-muted">
           Cancel
         </button>
       </div>
-      {error ? <p role="alert" className="text-[12px] text-danger sm:col-span-2">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-danger sm:col-span-2">{error}</p> : null}
     </form>
   );
 }

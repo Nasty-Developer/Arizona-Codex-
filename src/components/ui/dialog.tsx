@@ -43,7 +43,7 @@ export function Dialog({
             </div>
             <DialogPrimitive.Close
               aria-label="Close dialog"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-2 hover:text-ink"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-2 hover:text-ink"
             >
               <X className="size-4" aria-hidden="true" />
             </DialogPrimitive.Close>

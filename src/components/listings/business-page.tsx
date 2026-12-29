@@ -27,7 +27,7 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
 
   return (
     <div className="container-page py-8">
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[12px] text-ink-muted">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-ink-muted">
         <Link href="/" className="hover:text-ink">
           Home
         </Link>
@@ -50,19 +50,19 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
               </span>
             ) : null}
             {sample ? <span className="text-xs font-semibold text-warning">Sample listing</span> : business.rating_count > 0 ? (
-              <span className="inline-flex items-center gap-1 text-[12px] text-ink-muted">
+              <span className="inline-flex items-center gap-1 text-sm text-ink-muted">
                 <Star className="size-3 fill-current" aria-hidden="true" />
                 {average.toFixed(1)} · {business.rating_count} {business.rating_count === 1 ? "review" : "reviews"}
               </span>
             ) : (
-              <span className="text-[12px] text-ink-muted">No reviews yet</span>
+              <span className="text-sm text-ink-muted">No reviews yet</span>
             )}
           </div>
 
-          <h1 className="mt-2 text-[clamp(1.7rem,3.6vw,2.5rem)] font-extrabold leading-[1.1] text-ink">{business.name}</h1>
+          <h1 className="mt-2 text-[clamp(1.7rem,3.6vw,2.5rem)] font-bold leading-[1.1] text-ink">{business.name}</h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{business.description}</p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-ink-muted">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-ink-muted">
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-3.5" aria-hidden="true" />
               {business.area ? `${business.area}, ` : ""}
@@ -76,7 +76,7 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
             <CategoryPhoto slug={business.category_slug} listingSlug={business.slug} eager variant="detail" className="max-h-[420px]" />
           </div>
 
-          {sample ? <p className="mt-4 rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-soft">This is an illustrative sample business. Prices, hours, address and booking requests are demonstration data, not real availability or customer reviews.</p> : null}
+          {sample ? <p className="mt-4 rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-soft">Sample business. Prices, hours and location are illustrative. Requests do not reserve a real appointment.</p> : null}
 
           <section aria-labelledby="offerings-heading" className="mt-8">
             <h2 id="offerings-heading" className="text-lg font-semibold text-ink">
@@ -89,18 +89,18 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
                 {offerings.map((offering) => (
                   <li key={offering.id} className="flex flex-wrap items-start justify-between gap-3 p-4">
                     <div className="min-w-0">
-                      <p className="text-[14px] font-semibold text-ink">{offering.name}</p>
-                      {offering.description ? <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-muted">{offering.description}</p> : null}
+                      <p className="text-base font-semibold text-ink">{offering.name}</p>
+                      {offering.description ? <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">{offering.description}</p> : null}
                       {offering.duration_min ? (
-                        <p className="mt-1 inline-flex items-center gap-1 text-[11.5px] text-ink-muted">
+                        <p className="mt-1 inline-flex items-center gap-1 text-sm text-ink-muted">
                           <Clock className="size-3" aria-hidden="true" />
                           {offering.duration_min} min
                         </p>
                       ) : null}
                     </div>
-                    <p className="shrink-0 text-[14px] font-bold text-ink">
+                    <p className="shrink-0 text-base font-bold text-ink">
                       {inr(offering.price_inr)}
-                      <span className="ml-1 text-[11.5px] font-medium text-ink-muted">{offering.price_unit}</span>
+                      <span className="ml-1 text-sm font-medium text-ink-muted">{offering.price_unit}</span>
                     </p>
                   </li>
                 ))}
@@ -110,16 +110,16 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
 
           <section aria-labelledby="details-heading" className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-surface p-4">
-              <h2 id="details-heading" className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+              <h2 id="details-heading" className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                 <Clock className="size-3.5" aria-hidden="true" />
                 Opening hours
               </h2>
               <ul className="mt-2 space-y-1">
                 {business.hours.length === 0 ? (
-                  <li className="text-[13px] text-ink-muted">Not published yet.</li>
+                  <li className="text-sm text-ink-muted">Not published yet.</li>
                 ) : (
                   business.hours.map((hour) => (
-                    <li key={hour.day} className="flex justify-between gap-3 text-[13px] text-ink-muted">
+                    <li key={hour.day} className="flex justify-between gap-3 text-sm text-ink-muted">
                       <span>{hour.day}</span>
                       <span>{hour.label}</span>
                     </li>
@@ -128,15 +128,15 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
               </ul>
             </div>
             <div className="rounded-2xl border border-line bg-surface p-4">
-              <h2 className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                 <MapPin className="size-3.5" aria-hidden="true" />
                 Where they work
               </h2>
-              <p className="mt-2 text-[13px] text-ink-muted">{business.address || `${business.area}, ${business.city}`}</p>
+              <p className="mt-2 text-sm text-ink-muted">{business.address || `${business.area}, ${business.city}`}</p>
               {business.service_areas.length > 0 ? (
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {business.service_areas.map((area) => (
-                    <li key={area} className="rounded-full border border-line px-2 py-0.5 text-[12px] text-ink-muted">
+                    <li key={area} className="rounded-full border border-line px-2 py-0.5 text-sm text-ink-muted">
                       {area}
                     </li>
                   ))}
@@ -158,17 +158,17 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
                 {reviews.map((review) => (
                   <li key={review.id} className="rounded-2xl border border-line bg-surface p-4">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-[13px] font-medium text-ink">
+                      <p className="text-sm font-medium text-ink">
                         {review.author}
                         {review.verified_booking ? <span className="ml-2 text-[11px] text-success">verified booking</span> : null}
                       </p>
-                      <span className="inline-flex items-center gap-1 text-[12px] text-ink-muted">
+                      <span className="inline-flex items-center gap-1 text-sm text-ink-muted">
                         <Star className="size-3 fill-current" aria-hidden="true" />
                         {review.rating.toFixed(1)}
                       </span>
                     </div>
-                    {review.title ? <p className="mt-1 text-[13px] font-semibold text-ink">{review.title}</p> : null}
-                    <p className="mt-1 text-[13px] text-ink-muted">{review.body}</p>
+                    {review.title ? <p className="mt-1 text-sm font-semibold text-ink">{review.title}</p> : null}
+                    <p className="mt-1 text-sm text-ink-muted">{review.body}</p>
                     <p className="mt-1 text-[11px] text-ink-muted">{formatDate(review.created_date)}</p>
                   </li>
                 ))}
@@ -177,7 +177,7 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
           </section>
         </div>
 
-        <aside aria-label="Actions" className="lg:sticky lg:top-24 lg:self-start">
+        <aside aria-label="Actions" className="lg:sticky lg:top-36 lg:self-start">
           <div className="space-y-4">
             <BookingForm
               businessId={business.id}
@@ -194,8 +194,8 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
             />
             <EnquiryForm businessId={business.id} signedIn={Boolean(viewer)} />
             <div className="rounded-2xl border border-dashed border-line-strong bg-surface-2/50 p-4">
-              <p className="text-[12px] font-semibold text-ink">How this works</p>
-              <ul className="mt-2 grid gap-1 text-[11.5px] text-ink-muted">
+              <p className="text-sm font-semibold text-ink">How this works</p>
+              <ul className="mt-2 grid gap-1 text-sm text-ink-muted">
                 <li>Requests are stored against your account immediately.</li>
                 <li>The business is notified and confirms or declines.</li>
                 <li>No card details are collected; payments are sandbox only.</li>

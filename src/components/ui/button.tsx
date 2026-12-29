@@ -14,7 +14,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "h-9 px-3 text-[13px] gap-1.5",
+  sm: "h-11 px-3 text-sm gap-1.5",
   md: "h-11 px-4 text-sm gap-2",
   lg: "h-12 px-6 text-[15px] gap-2",
   icon: "h-11 w-11 justify-center",
@@ -22,7 +22,7 @@ const SIZES: Record<ButtonSize, string> = {
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra?: string): string {
   return cn(
-    "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-150 select-none",
+    "inline-flex items-center justify-center rounded-lg font-semibold transition-colors duration-150 select-none",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
