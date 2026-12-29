@@ -5,13 +5,15 @@ Status recorded 2026-12-29. Prioritize a working, honest demonstration over a re
 | Priority | Work | Acceptance criterion | Status |
 | --- | --- | --- | --- |
 | P0 | Audit original stack | Source/report facts separated from runtime claims | Documented |
-| P0 | Preserve site and original code | Work on isolated branch with PR | In progress |
+| P0 | Preserve site and original code | Work on isolated branch with PR | PR #1 open; original UI retained |
 | P0 | Prevent request-body action override | Proxy always dispatches path action, rejects malformed JSON | Implemented in challenge branch |
-| P0 | CI | PR/push runs npm ci, lint, typecheck, tests, build | Workflow created; remote result pending |
-| P0 | E2E guardrails | No production data mutation by default | Documented CI policy |
+| P0 | CI | PR/push runs npm ci, lint, typecheck, tests, build | First PR run verified success; latest changes pending recheck |
+| P0 | E2E guardrails | No production data mutation by default | Read-only production smoke; mutation suites intentionally excluded |
 | P0 | Evidence and provenance | All eight stages recorded, missing metadata explicit | Maintained |
-| P1 | Verify preview | Preview tests and build checks green | Awaiting CI and Vercel preview |
-| P1 | Verify target Vercel URL | Exact commit responds at target domain | Not verified |
+| P1 | Verify preview | Preview tests and build checks green | Latest CI pending; manual browser E2E not run |
+| P1 | Verify target Vercel URL | Exact commit responds at target domain | Read-only smoke workflow created; live verification pending |
+| P1 | Provider booking management | Real API transitions from provider and customer screens | Implemented; CI and live acceptance pending |
+| P1 | Provider profile and offerings | Save business details; update service prices and activity | Implemented; CI and live acceptance pending |
 | P1 | Real email verification | No raw verification tokens in client responses | Requires provider and backend integration |
 | P1 | Transaction-safe bookings | DB uniqueness with concurrency tests | Requires PostgreSQL migration |
 | P2 | Supabase + Firebase | Auth trust boundary, RLS, staging & rollback | Requires credentials and approval |
