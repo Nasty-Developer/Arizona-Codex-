@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import type { BusinessCard } from "@/lib/api/types";
 import { call } from "@/lib/api/types";
+import { isSampleBusiness } from "@/lib/catalogue-provenance";
 import type { Availability, CategorySlug, Listing, ListingKind, PriceUnit } from "@/lib/types";
 
 /**
@@ -85,7 +86,7 @@ export function toListing(card: BusinessCard): Listing {
     schematic: { tint: [card.tint?.[0] ?? "#1B3358", card.tint?.[1] ?? "#2E5480"], glyph: glyphFor(card.name) },
     status: "approved",
     featured: false,
-    isSample: Boolean(card.is_sample),
+    isSample: isSampleBusiness(card),
     businessSlug: card.slug,
     createdAt: "",
   };

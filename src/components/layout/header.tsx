@@ -23,31 +23,33 @@ export function Header() {
   const { savedIds, cartSummary, hydrated } = useDemo();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const home = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
       <div className="container-page">
-        <div className="flex h-16 items-center gap-3 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_minmax(0,1fr)] md:gap-4">
+        <div className="flex min-h-16 items-center gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_minmax(0,1fr)] lg:gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)_minmax(0,1fr)]">
           <div className="flex min-w-0 items-center gap-2">
-            <Logo />
+            <Logo className="shrink-0" />
 
-            <div className="ml-1 hidden lg:block">
+            <div className="ml-1 hidden min-w-0 sm:block">
               <LocationPicker />
             </div>
           </div>
 
-          <div className="hidden min-w-0 md:block md:w-full md:justify-self-center">
-            <SearchField />
+          <div data-header-search className="hidden min-w-0 lg:block lg:w-full lg:justify-self-center">
+            <SearchField label="Header search" />
           </div>
 
-          <div className="ml-auto flex items-center gap-1.5 md:ml-0 md:justify-self-end">
-            <div className="hidden sm:block">
+          <div className="ml-auto flex shrink-0 items-center gap-0.5 lg:ml-0 lg:justify-self-end">
+            <div className="hidden md:block">
               <ThemeToggle />
             </div>
 
             <Link
-              href="/search"
-              className="inline-flex size-11 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink md:hidden"
+              href={home ? "#marketplace-search" : "/search"}
+              onClick={home ? event => { event.preventDefault(); document.querySelector<HTMLInputElement>("[data-primary-search] input")?.focus(); } : undefined}
+              className="inline-flex size-10 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink lg:hidden"
               aria-label="Search"
             >
               <Search className="size-4" aria-hidden="true" />
@@ -55,7 +57,7 @@ export function Header() {
 
             <Link
               href="/saved"
-              className="relative hidden size-11 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink sm:inline-flex"
+              className="relative hidden size-10 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink sm:inline-flex"
               aria-label={`Saved items${hydrated && savedIds.length > 0 ? `, ${savedIds.length}` : ""}`}
             >
               <Bookmark className="size-4" aria-hidden="true" />
@@ -66,7 +68,7 @@ export function Header() {
 
             <Link
               href="/cart"
-              className="relative inline-flex size-11 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+              className="relative inline-flex size-10 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
               aria-label={`Cart${hydrated && cartSummary.itemCount > 0 ? `, ${cartSummary.itemCount} items` : ", empty"}`}
             >
               <ShoppingBag className="size-4" aria-hidden="true" />
@@ -79,7 +81,7 @@ export function Header() {
 
             <Link
               href="/account"
-              className="hidden size-11 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink sm:inline-flex"
+              className="hidden size-10 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink sm:inline-flex"
               aria-label="Account"
             >
               <UserRound className="size-4" aria-hidden="true" />
@@ -87,14 +89,14 @@ export function Header() {
 
             <Link
               href="/partner"
-              className="ml-1 hidden h-11 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-canvas transition-opacity hover:opacity-90 lg:inline-flex"
+              className="ml-1 hidden h-10 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-xs font-semibold text-accent-ink hover:bg-accent-hover min-[1440px]:inline-flex"
             >
               List your business
             </Link>
 
             <button
               type="button"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink-soft lg:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-line text-ink-soft"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -105,11 +107,10 @@ export function Header() {
           </div>
         </div>
 
-        <div className="pb-3 md:hidden">
-          <SearchField placeholder="Search Arizona" />
-        </div>
+        <div className="flex items-center gap-2 pb-2 sm:hidden"><LocationPicker /></div>
+        {!home ? <div data-header-search className="pb-2 lg:hidden"><SearchField placeholder="Search Arizona" label="Mobile header search" /></div> : null}
 
-        <nav aria-label="Categories" className="no-scrollbar -mx-1 hidden overflow-x-auto pb-2 md:block">
+        {!home ? <nav aria-label="Categories" className="no-scrollbar -mx-1 hidden overflow-x-auto pb-2 md:block">
           <ul className="flex items-center gap-1">
             {CATEGORIES.map((category) => {
               const href = `/category/${category.slug}`;
@@ -129,10 +130,10 @@ export function Header() {
               );
             })}
           </ul>
-        </nav>
+        </nav> : null}
 
         {menuOpen ? (
-          <div id="mobile-menu" className="border-t border-line pb-4 pt-3 lg:hidden">
+          <div id="mobile-menu" className="border-t border-line pb-4 pt-3">
             <div className="mb-3 flex items-center gap-2">
               <LocationPicker />
               <ThemeToggle />

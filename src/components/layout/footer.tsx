@@ -35,23 +35,23 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
       { href: "/about", label: "About" },
       { href: "/privacy", label: "Privacy (draft)" },
       { href: "/terms", label: "Terms (draft)" },
-      { href: "/admin", label: "Admin demo" },
+      { href: "/admin", label: "Admin workspace" },
     ],
   },
 ];
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-line bg-surface/60">
+    <footer className="mt-12 border-t border-line bg-surface/60">
       <div className="container-page py-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Logo />
             <p className="mt-3 max-w-xs text-sm text-ink-muted">
-              Everything you need. One place. Local businesses, services and products with real availability, bookings and reviews.
+              Everything you need. One place. Local businesses, services and products with catalogue browsing and booking requests.
             </p>
             <p className="mt-4 max-w-xs text-xs text-ink-muted">
-              Bookings, enquiries and reviews you create are stored against your account. Payments run in sandbox mode.
+              Sample records are labelled. Payments are not collected.
             </p>
           </div>
           {COLUMNS.map((column) => (
@@ -70,7 +70,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>Phase 1 prototype. Founder: Tanvi Tapase.</p>
+          <p>Arizona · Founded by Tanvi Tapase.</p>
           <p>Privacy and terms pages are placeholders pending legal review.</p>
         </div>
       </div>
