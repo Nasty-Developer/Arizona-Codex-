@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories } from "@/lib/data/catalog";
-import { CategoryIcon } from "@/components/listings/category-icon";
+import { CategoryPhoto } from "@/components/listings/category-photo";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
   title: "Categories",
-  description: "Every live category on Arizona, with real listing counts.",
+  description: "Browse the Arizona category directory.",
 };
 
 export default async function CategoriesPage() {
@@ -17,9 +17,8 @@ export default async function CategoriesPage() {
     <div className="container-page py-10">
       <SectionHeading
         as="h1"
-        eyebrow="Browse"
-        title="Every category, one taxonomy"
-        description="Counts are live: they show approved businesses only, read from the database."
+        title="Explore categories"
+        description="Find the type of service or shop you need. Catalogue counts include labelled sample records."
       />
 
       <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -27,22 +26,17 @@ export default async function CategoriesPage() {
           <li key={category.slug}>
             <Link
               href={`/category/${category.slug}`}
-              className="card-lift group flex h-full items-start gap-3 rounded-2xl border border-line bg-surface p-4 hover:border-line-strong"
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface hover:border-accent"
             >
-              <span
-                className="grid size-11 shrink-0 place-items-center rounded-xl text-white"
-                style={{ backgroundImage: `linear-gradient(150deg, ${category.tint[0] ?? "#1B3358"}, ${category.tint[1] ?? "#2E5480"})` }}
-              >
-                <CategoryIcon name={category.icon} className="size-5" />
-              </span>
-              <span className="min-w-0 flex-1">
+              <CategoryPhoto slug={category.slug} />
+              <span className="min-w-0 flex-1 p-4">
                 <span className="flex items-center gap-1 text-[14.5px] font-semibold text-ink">
                   {category.name}
                   <ArrowUpRight className="size-3.5 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
                 <span className="mt-0.5 block text-[12.5px] leading-relaxed text-ink-muted">{category.description}</span>
                 <span className="mt-1.5 block text-[11.5px] font-medium text-ink-soft">
-                  {category.business_count} {category.business_count === 1 ? "business" : "businesses"}
+                  {category.business_count} {category.business_count === 1 ? "listing" : "listings"}
                 </span>
               </span>
             </Link>

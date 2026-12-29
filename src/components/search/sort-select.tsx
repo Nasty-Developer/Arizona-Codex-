@@ -4,10 +4,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 const SORTS = [
   { value: "relevance", label: "Most relevant" },
-  { value: "rating", label: "Highest rated" },
+  { value: "rating", label: "Rating (includes samples)" },
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
-  { value: "distance", label: "Nearest first" },
+  { value: "distance", label: "Distance (when available)" },
   { value: "newest", label: "Newest" },
 ];
 
@@ -27,7 +27,7 @@ export function SortSelect({ value }: { value: string }) {
           next.delete("page");
           router.push(`?${next.toString()}`);
         }}
-        className="h-9 rounded-full border border-line bg-surface px-3 text-[13px] text-ink-soft"
+        className="h-10 max-w-[12rem] rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-soft"
       >
         {SORTS.map((sort) => (
           <option key={sort.value} value={sort.value}>

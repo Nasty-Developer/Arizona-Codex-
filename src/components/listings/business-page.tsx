@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ChevronRight, Clock, MapPin, ShieldCheck, Star } from "lucide-react";
 import type { BusinessDetail } from "@/lib/data/catalog";
 import { toListing } from "@/lib/data/catalog";
+import { isSampleBusiness } from "@/lib/catalogue-provenance";
 import { currentUser } from "@/lib/api/server";
-import { SchematicTile } from "@/components/listings/schematic";
+import { CategoryPhoto } from "@/components/listings/category-photo";
 import { ListingCard } from "@/components/listings/listing-card";
 import { BookingForm, EnquiryForm } from "@/components/listings/booking-form";
 import { DemoTag } from "@/components/ui/badge";
@@ -21,6 +22,7 @@ function formatDate(value: string): string {
 export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
   const { business, offerings, reviews, related } = detail;
   const viewer = await currentUser();
+  const sample = isSampleBusiness(business);
   const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : business.rating_avg;
 
   return (
@@ -41,13 +43,13 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <DemoTag label={business.category_name} />
-            {business.verification_level !== "none" ? (
+            {!sample && business.verification_level !== "none" ? (
               <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] text-ink-soft">
                 <ShieldCheck className="size-3" aria-hidden="true" />
                 Admin reviewed
               </span>
             ) : null}
-            {business.rating_count > 0 ? (
+            {sample ? <span className="text-xs font-semibold text-warning">Sample listing</span> : business.rating_count > 0 ? (
               <span className="inline-flex items-center gap-1 text-[12px] text-ink-muted">
                 <Star className="size-3 fill-current" aria-hidden="true" />
                 {average.toFixed(1)} · {business.rating_count} {business.rating_count === 1 ? "review" : "reviews"}
@@ -67,18 +69,14 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
               {business.city}
             </span>
             {business.distance_km !== null ? <span>{business.distance_km.toFixed(1)} km away</span> : null}
-            {business.phone ? <span className="font-medium text-ink-soft">{business.phone}</span> : null}
+            {!sample && business.phone ? <span className="font-medium text-ink-soft">{business.phone}</span> : null}
           </div>
 
           <div className="relative mt-5 overflow-hidden rounded-2xl border border-line shadow-e1">
-            <SchematicTile
-              schematic={{ tint: [business.tint[0] ?? "#1B3358", business.tint[1] ?? "#2E5480"], glyph: business.name.slice(0, 3).toUpperCase() }}
-              ratio="16/9"
-              label={business.name}
-              className="rounded-none"
-            />
-            <div aria-hidden="true" className="tile-sheen pointer-events-none absolute inset-0" />
+            <CategoryPhoto slug={business.category_slug} eager className="max-h-80" />
           </div>
+
+          {sample ? <p className="mt-4 rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-soft">This is an illustrative sample business. Prices, hours, address and booking requests are demonstration data, not real availability or customer reviews.</p> : null}
 
           <section aria-labelledby="offerings-heading" className="mt-8">
             <h2 id="offerings-heading" className="text-lg font-semibold text-ink">
@@ -151,9 +149,9 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
             <h2 id="reviews-heading" className="text-lg font-semibold text-ink">
               Reviews
             </h2>
-            {reviews.length === 0 ? (
+            {sample ? <p className="mt-2 text-sm text-ink-muted">Sample reviews are not displayed as customer feedback.</p> : reviews.length === 0 ? (
               <p className="mt-2 text-sm text-ink-muted">
-                No reviews yet. Reviews can only be written after a completed booking, so they cannot be bought.
+                No reviews yet. Reviews can be submitted after a completed booking.
               </p>
             ) : (
               <ul className="mt-3 space-y-2">
@@ -179,7 +177,7 @@ export async function BusinessPage({ detail }: { detail: BusinessDetail }) {
           </section>
         </div>
 
-        <aside aria-label="Actions" className="lg:sticky lg:top-36 lg:self-start">
+        <aside aria-label="Actions" className="lg:sticky lg:top-24 lg:self-start">
           <div className="space-y-4">
             <BookingForm
               businessId={business.id}

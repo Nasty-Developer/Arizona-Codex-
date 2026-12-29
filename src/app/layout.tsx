@@ -5,8 +5,6 @@ import { Providers } from "./providers";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
-import { DemoBanner } from "@/components/layout/demo-banner";
-import { BrandIntro } from "@/components/brand/brand-intro";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -20,13 +18,13 @@ export const metadata: Metadata = {
     template: "%s · Arizona",
   },
   description:
-    "Arizona brings local businesses, products, food, services, freelancers and mobility discovery into one place, with real bookings and reviews.",
+    "Arizona brings local businesses, products, food, services, freelancers and mobility discovery into one place, with catalogue browsing, booking requests and enquiries.",
   applicationName: "Arizona",
   authors: [{ name: "Tanvi Tapase" }],
   robots: { index: false, follow: false },
   openGraph: {
     title: "Arizona — Everything you need. One place.",
-    description: "Arizona: local businesses, services and products with real availability, bookings and reviews.",
+    description: "Arizona: local businesses, services and products with catalogue browsing, booking requests and enquiries.",
     type: "website",
   },
 };
@@ -53,8 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="#main" className="skip-link">
             Skip to content
           </a>
-          <BrandIntro />
-          <DemoBanner />
           <Header />
           <main id="main" className="pb-24 md:pb-0">
             {children}

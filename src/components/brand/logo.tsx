@@ -11,12 +11,12 @@ import { cn } from "@/lib/cn";
 export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
     <Image
-      src="/brand/infinite-a.png"
+      src="/brand/infinite-a-128.png"
       alt=""
       width={size}
       height={size}
       className={cn("shrink-0 select-none", className)}
-      priority={size >= 32}
+      unoptimized
       aria-hidden="true"
     />
   );
@@ -36,13 +36,13 @@ export function Logo({
   return (
     <Link
       href={href}
-      className={cn("inline-flex items-center gap-2.5 rounded-md", className)}
+      className={cn("inline-flex items-center gap-2 rounded-md", className)}
       aria-label={showWordmark ? undefined : "Arizona home"}
     >
       <LogoMark size={size} />
       {showWordmark ? (
         <span className="flex flex-col leading-none">
-          <span className="text-[15px] font-semibold tracking-[0.26em] text-ink">ARIZONA</span>
+          <span className="text-sm font-bold tracking-[0.18em] text-ink">ARIZONA</span>
           <span className="mt-1 text-[10px] tracking-[0.12em] text-ink-muted">ONE PLACE</span>
         </span>
       ) : null}

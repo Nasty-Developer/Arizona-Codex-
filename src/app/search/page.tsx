@@ -1,34 +1,19 @@
 import type { Metadata } from "next";
 import { CatalogView } from "@/components/search/catalog-view";
-import { categories, searchCatalogue, type SearchQuery } from "@/lib/data/catalog";
+import { categories, searchCatalogue } from "@/lib/data/catalog";
 
 export const metadata: Metadata = {
   title: "Search",
   description: "Search businesses, products and services across every Arizona category.",
 };
 
+import { catalogueQuery, normalizeSearchParams } from "@/lib/search-navigation";
+
 type SearchParams = Record<string, string | string[] | undefined>;
 
-function normalize(params: SearchParams): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(params)) {
-    const first = Array.isArray(value) ? value[0] : value;
-    if (typeof first === "string" && first.length > 0) out[key] = first;
-  }
-  return out;
-}
-
 export default async function SearchPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const params = normalize(await searchParams);
-  const query: SearchQuery = {
-    q: params.q,
-    category: params.category,
-    city: params.city,
-    kind: params.kind === "product" || params.kind === "service" ? params.kind : undefined,
-    sort: (params.sort as SearchQuery["sort"]) ?? "relevance",
-    page: params.page ? Number(params.page) : 1,
-    page_size: 12,
-  };
+  const params = normalizeSearchParams(await searchParams);
+  const query = catalogueQuery(params);
 
   const [data, categoryList] = await Promise.all([searchCatalogue(query), categories()]);
 
