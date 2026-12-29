@@ -54,7 +54,7 @@ These are application-level relationships, **not enforced SQL foreign keys**. `B
 
 1. Move booking uniqueness to a transactional store with unique constraints, including slot/resource dimensions; read-before-write alone races.
 2. Use real email delivery and prevent verification/reset tokens being returned to unauthenticated browser clients.
-3. Implement CSRF/origin checks on session-bearing mutations. Existing SameSite cookies reduce but do not eliminate CSRF risks.
+3. The challenge proxy checks browser Origin and Fetch Metadata and rejects cross-site requests. Still consider CSRF tokens, Origin-less request restrictions and direct Base44 endpoint protection before real launch.
 4. Define pagination, audit trails, encrypted backup/restore and retention before accepting real customer data.
 5. For Supabase + Firebase migration, validate Firebase-issued JWTs on the server, map UIDs to user/role records, design Postgres RLS, and test staging migration and rollback. **Not done here**.
 6. Never expose Supabase `service_role`, Firebase Admin credentials, session hashes, or user PII in NEXT_PUBLIC variables or evidence exports.
