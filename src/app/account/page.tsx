@@ -6,6 +6,7 @@ import { toListing } from "@/lib/data/catalog";
 import type { BusinessCard } from "@/lib/api/types";
 import { ListingCard } from "@/components/listings/listing-card";
 import { LogoutButton } from "@/components/auth/logout-button";
+import { BookingStatusActions } from "@/components/listings/booking-status-actions";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export const metadata: Metadata = { title: "My account" };
@@ -131,6 +132,7 @@ export default async function AccountPage() {
                 <div className="text-right">
                   <p className="text-[13px] font-semibold text-ink">{inr(booking.price_inr)}</p>
                   <p className="text-[11px] uppercase tracking-wide text-ink-muted">{booking.status.replace("_", " ")}</p>
+                  <div className="mt-2"><BookingStatusActions bookingId={booking.id} status={booking.status} actor="customer" /></div>
                 </div>
               </li>
             ))}
