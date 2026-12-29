@@ -37,7 +37,7 @@ The existing backend uses Base44 managed storage (not Supabase). Its documented 
 - Action name must be derived from the route, not an overriding payload field.
 - Base44 backend must enforce authentication/authorization on every write and private read.
 - Public cache only; per-user responses must use no-store.
-- Enforce origin verification on session-bearing mutations; SameSite alone is not comprehensive CSRF protection.
+- Challenge implementation checks Origin and Sec-Fetch-Site on browser POST mutations; Origin-less requests are allowed for non-browser clients. SameSite alone is not comprehensive CSRF protection and this guard does not replace server-side authentication.
 
 ## Migration plan — NOT implemented
 A later Supabase/Firebase migration must first define identity mapping and verified Firebase ID-token checks on the server, RLS policies and transaction-safe booking uniqueness in Postgres, staging data migration, rollback, and load validation. The founder must authorize this separately. No credentials are in this repository.
