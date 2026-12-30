@@ -37,3 +37,18 @@ Locally resized and encoded using the same Pexels license and source-credit poli
 - [Dining](https://www.pexels.com/photo/delicious-indian-curry-in-creamy-sauce-with-naan-33430557/)
 
 The navigation ribbon and favicon derive from the original founder-supplied Infinite A PNG.
+
+### Centred hero photography (30 December 2026)
+
+Downloaded from the verified Pexels source pages below, centre-cropped and re-encoded to WebP at
+480 and 800 px widths (`public/hero/v2/`), metadata stripped. Pexels License, commercial use allowed.
+Illustrative marketplace imagery only: these are not photographs of the named businesses, staff or
+customers, and imply no endorsement. The former pottery/artisan hero image was removed from the hero
+per owner request; `public/marketplace-photos/v1/artisan-*` is retained only as an unused asset.
+
+| Hero asset | Role | Original photo source |
+|---|---|---|
+| service | left portrait | [Pexels photo 31759725](https://www.pexels.com/photo/professional-business-meeting-in-modern-office-setting-31759725/) |
+| dining | right, top | [Pexels photo 6830166](https://www.pexels.com/photo/people-inside-a-restaurant-6830166/) |
+| retail | right, bottom + mobile | [Pexels photo 6949788](https://www.pexels.com/photo/portrait-of-a-woman-in-a-store-6949788/) |
+| cafe | mobile | [Pexels photo 4921159](https://www.pexels.com/photo/barista-taking-orders-from-a-customer-4921159/) |

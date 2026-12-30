@@ -2,108 +2,87 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowRight, BadgeCheck, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { SearchField } from "@/components/layout/search-field";
 import { LocationPicker } from "@/components/layout/location-picker";
 import { CategoryPhoto } from "@/components/listings/category-photo";
 import { useDemo } from "@/lib/store/demo-store";
 import { categoryHref } from "@/lib/search-navigation";
-import { CITIES } from "@/lib/fixtures/cities";
-import { PHOTO_BASE } from "@/lib/marketplace-photos";
 
 const AssistantPanel = dynamic(() => import("@/components/assistant/assistant-panel").then(module => module.AssistantPanel), { ssr: false });
 
 export type HeroCategory = { slug: string; name: string; icon: string };
 
-/** Editorial collage: locally hosted, pre-encoded stock photography (see /image-credits). */
-const COLLAGE = [
-  { key: "artisan", alt: "" },
-  { key: "neighbourhood", alt: "" },
-  { key: "dining", alt: "" },
-];
+/**
+ * Hero photography: locally hosted, pre-encoded Pexels stock (Pexels License).
+ * Illustrative marketplace imagery only, never a provider identity. Credits in docs/ASSET-LICENSES.md.
+ */
+const BASE = "/hero/v2";
+const SRC = {
+  service: { w: 800, h: 1000, src: "https://www.pexels.com/photo/professional-business-meeting-in-modern-office-setting-31759725/" },
+  dining: { w: 800, h: 600, src: "https://www.pexels.com/photo/people-inside-a-restaurant-6830166/" },
+  retail: { w: 800, h: 600, src: "https://www.pexels.com/photo/portrait-of-a-woman-in-a-store-6949788/" },
+  cafe: { w: 800, h: 600, src: "https://www.pexels.com/photo/barista-taking-orders-from-a-customer-4921159/" },
+} as const;
+type PhotoKey = keyof typeof SRC;
+
+function HeroPhoto({ photo, sizes, priority = false, className }: { photo: PhotoKey; sizes: string; priority?: boolean; className?: string }) {
+  const meta = SRC[photo];
+  return (
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={`${BASE}/${photo}-800.webp`}
+      srcSet={`${BASE}/${photo}-480.webp 480w, ${BASE}/${photo}-800.webp 800w`}
+      sizes={sizes}
+      alt=""
+      width={meta.w}
+      height={meta.h}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "low"}
+      decoding="async"
+      className={className}
+    />
+  );
+}
 
 export function Hero({ categories }: { categories: HeroCategory[] }) {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const { cityId } = useDemo();
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <div className="hero-atmosphere" aria-hidden="true" />
       <div className="container-page">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="hero-eyebrow">
-              <span className="hero-eyebrow-dot" aria-hidden="true" />
-              Local businesses, services &amp; shops
-            </p>
+        <div className="hero-inner">
+          <div className="hero-side hero-side-left" aria-hidden="true">
+            <HeroPhoto photo="service" sizes="(min-width: 1280px) 240px, 18vw" priority />
+          </div>
+
+          <div className="hero-core">
             <h1 id="hero-heading" className="hero-title">
               Everything you need. <span className="hero-title-accent">One place.</span>
             </h1>
-            <p className="hero-lede">
-              Search once across neighbourhood shops, trusted services and local specialists. Compare what is
-              offered, then request a booking the business confirms.
-            </p>
-
-            <div className="hero-search">
-              <div id="marketplace-search" className="scroll-mt-28">
-                <SearchField primary label="Search the marketplace" placeholder="Search Arizona" />
-              </div>
-              <div className="hero-search-meta">
-                <div className="sm:hidden"><LocationPicker /></div>
-                <button type="button" onClick={() => setAssistantOpen(true)} className="hero-assist">
-                  <Sparkles className="size-4" aria-hidden="true" />
-                  Search assistant
-                </button>
-                <span className="hero-hint">
-                  Press <kbd>/</kbd> to search
-                </span>
-              </div>
+            <div id="marketplace-search" className="hero-search scroll-mt-28">
+              <SearchField primary label="Search the marketplace" placeholder="Search Arizona" />
             </div>
-
-            <ul className="hero-trust">
-              <li>
-                <BadgeCheck className="size-4" aria-hidden="true" />
-                <span>Listings reviewed before they go live</span>
-              </li>
-              <li>
-                <MapPin className="size-4" aria-hidden="true" />
-                <span>{CITIES.length} cities covered</span>
-              </li>
-              <li>
-                <ArrowRight className="size-4" aria-hidden="true" />
-                <span>{categories.length} categories to browse</span>
-              </li>
-            </ul>
+            <div className="hero-meta">
+              <LocationPicker />
+              <button type="button" onClick={() => setAssistantOpen(true)} className="hero-assist">
+                Search assistant
+              </button>
+              <span className="hero-hint">
+                Press <kbd>/</kbd> to search
+              </span>
+            </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-collage">
-              {COLLAGE.map((photo, index) => (
-                <figure key={photo.key} className={`hero-shot hero-shot-${index + 1}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`${PHOTO_BASE}/${photo.key}-480.webp`}
-                    srcSet={`${PHOTO_BASE}/${photo.key}-320.webp 320w, ${PHOTO_BASE}/${photo.key}-480.webp 480w, ${PHOTO_BASE}/${photo.key}-800.webp 800w`}
-                    sizes="(max-width: 899px) 40vw, 300px"
-                    alt={photo.alt}
-                    width={800}
-                    height={500}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    fetchPriority={index === 0 ? "high" : "low"}
-                    decoding="async"
-                  />
-                </figure>
-              ))}
-              <div className="hero-plate">
-                <span className="hero-plate-label">How it works</span>
-                <span className="hero-plate-line">Choose an offering, request a time, the business confirms.</span>
-                <span className="hero-plate-foot">No payment is collected today</span>
-              </div>
-            </div>
-            <p className="hero-credit">
-              Illustrative stock photography ·{" "}
-              <Link href="/image-credits">credits</Link>
-            </p>
+          <div className="hero-side hero-side-right" aria-hidden="true">
+            <HeroPhoto photo="dining" sizes="(min-width: 1280px) 240px, 18vw" priority />
+            <HeroPhoto photo="retail" sizes="(min-width: 1280px) 240px, 18vw" />
+          </div>
+
+          <div className="hero-strip" aria-hidden="true">
+            <HeroPhoto photo="retail" sizes="(max-width: 1023px) 46vw, 320px" priority />
+            <HeroPhoto photo="cafe" sizes="(max-width: 1023px) 46vw, 320px" />
           </div>
         </div>
       </div>
@@ -123,6 +102,9 @@ export function Hero({ categories }: { categories: HeroCategory[] }) {
             </Link>
           ))}
         </nav>
+        <p className="hero-credit">
+          Illustrative stock photography · <Link href="/image-credits">credits</Link>
+        </p>
       </div>
       {assistantOpen ? <AssistantPanel open onOpenChange={setAssistantOpen} /> : null}
     </section>
