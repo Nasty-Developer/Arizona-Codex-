@@ -36,8 +36,12 @@ export default async function PartnerRegisterPage() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">For partners</p>
         <h1 className="mt-2 text-[clamp(1.6rem,3.4vw,2.2rem)] font-extrabold leading-tight text-ink">Register a business</h1>
         <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-ink-muted">
-          Six fields get you in front of an administrator. Everything here is stored against your account, and the listing
-          stays hidden until it is approved.
+          Four short steps: identity, location and contact, showcase, then a preview you confirm. Everything is stored
+          against your account and the listing stays hidden until an administrator approves it. Listings are free during
+          the introductory campaign, and we do not promise customers, sales or earnings.
+        </p>
+        <p className="mt-2 text-[12.5px] text-ink-muted">
+          New here? <Link href="/business" className="font-semibold text-accent hover:underline">See what the free listing includes</Link>.
         </p>
         <div className="mt-6">
           <BusinessForm categories={list} defaultCity={user.city || "mumbai"} />

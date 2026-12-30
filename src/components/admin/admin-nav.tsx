@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, ClipboardList, FileCheck2, LayoutDashboard, PackageCheck } from "lucide-react";
+import { BarChart3, ClipboardList, FileCheck2, LayoutDashboard, PackageCheck, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const LINKS = [
@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/admin/applications", label: "Applications", icon: FileCheck2 },
   { href: "/admin/listings", label: "Listings", icon: PackageCheck },
   { href: "/admin/requests", label: "Bookings", icon: ClipboardList },
+  { href: "/admin/growth", label: "Growth", icon: TrendingUp },
   { href: "/admin/reports", label: "Reports", icon: BarChart3 },
 ];
 

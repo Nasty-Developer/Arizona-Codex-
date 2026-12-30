@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Store, LifeBuoy } from "lucide-react";
 import { categories, featuredListings } from "@/lib/data/catalog";
 import { Hero } from "@/components/home/hero";
+import { MerchantCampaign } from "@/components/home/merchant-campaign";
 import { ListingCard } from "@/components/listings/listing-card";
 import { EmptyState } from "@/components/ui/empty-state";
 
@@ -25,6 +26,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero categories={categoryList.map(({ slug, name, icon }) => ({ slug, name, icon }))} />
+      <MerchantCampaign />
       <section aria-labelledby="featured-heading" className="container-page pt-4 pb-6">
         <div className="flex items-center justify-between gap-2">
           <h2 id="featured-heading" className="text-lg font-bold text-ink sm:text-2xl">Explore the marketplace</h2>
