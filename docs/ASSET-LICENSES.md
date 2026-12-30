@@ -52,3 +52,19 @@ per owner request; `public/marketplace-photos/v1/artisan-*` is retained only as 
 | dining | right, top | [Pexels photo 6830166](https://www.pexels.com/photo/people-inside-a-restaurant-6830166/) |
 | retail | right, bottom + mobile | [Pexels photo 6949788](https://www.pexels.com/photo/portrait-of-a-woman-in-a-store-6949788/) |
 | cafe | mobile | [Pexels photo 4921159](https://www.pexels.com/photo/barista-taking-orders-from-a-customer-4921159/) |
+
+### Signature hero photography (30 December 2026, `public/hero/v3/`)
+
+One coordinated grade applied to the whole set (saturation +6%, contrast +4%, brightness +3%,
+slight warm bias, light unsharp), centre-cropped to 480 and 800 px WebP. Pexels License, commercial
+use allowed. Illustrative only: not photographs of the named businesses, staff or customers, and
+no endorsement is implied. `public/hero/v2/` was removed when this set replaced it.
+
+| Hero asset | Role | Original photo source |
+|---|---|---|
+| entrepreneur | desktop left portrait, mobile | [Pexels photo 6949788](https://www.pexels.com/photo/portrait-of-a-woman-in-a-store-6949788/) |
+| technician | left square, 1600px and up | [Pexels photo 16509869](https://www.pexels.com/photo/close-up-of-man-using-a-spanner-16509869/) |
+| retail | desktop right portrait | [Pexels photo 37080686](https://www.pexels.com/photo/modern-fashion-retail-store-interior-with-clothing-racks-37080686/) |
+| dining | right square, 1600px and up | [Pexels photo 6830166](https://www.pexels.com/photo/people-inside-a-restaurant-6830166/) |
+| cafe | mobile mosaic | [Pexels photo 4921159](https://www.pexels.com/photo/barista-taking-orders-from-a-customer-4921159/) |
+| creative | reserved (not currently rendered) | [Pexels photo 4348404](https://www.pexels.com/photo/photo-of-person-using-laptop-for-graphic-designs-4348404/) |

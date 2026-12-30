@@ -15,20 +15,23 @@ const AssistantPanel = dynamic(() => import("@/components/assistant/assistant-pa
 export type HeroCategory = { slug: string; name: string; icon: string };
 
 /**
- * Hero photography: locally hosted, pre-encoded Pexels stock (Pexels License).
- * Illustrative marketplace imagery only, never a provider identity. Credits in docs/ASSET-LICENSES.md.
+ * Hero photography: locally hosted, pre-encoded Pexels stock (Pexels License), one
+ * coordinated grade across the set. Illustrative only, never a provider identity.
+ * Sources are recorded in docs/ASSET-LICENSES.md.
  */
-const BASE = "/hero/v2";
-const SRC = {
-  service: { w: 800, h: 1000, src: "https://www.pexels.com/photo/professional-business-meeting-in-modern-office-setting-31759725/" },
-  dining: { w: 800, h: 600, src: "https://www.pexels.com/photo/people-inside-a-restaurant-6830166/" },
-  retail: { w: 800, h: 600, src: "https://www.pexels.com/photo/portrait-of-a-woman-in-a-store-6949788/" },
-  cafe: { w: 800, h: 600, src: "https://www.pexels.com/photo/barista-taking-orders-from-a-customer-4921159/" },
+const BASE = "/hero/v3";
+const PHOTOS = {
+  entrepreneur: { w: 800, h: 1067 },
+  technician: { w: 800, h: 600 },
+  dining: { w: 800, h: 500 },
+  retail: { w: 800, h: 1067 },
+  creative: { w: 800, h: 800 },
+  cafe: { w: 800, h: 800 },
 } as const;
-type PhotoKey = keyof typeof SRC;
+type PhotoKey = keyof typeof PHOTOS;
 
-function HeroPhoto({ photo, sizes, priority = false, className }: { photo: PhotoKey; sizes: string; priority?: boolean; className?: string }) {
-  const meta = SRC[photo];
+function Photo({ photo, sizes, eager = false }: { photo: PhotoKey; sizes: string; eager?: boolean }) {
+  const meta = PHOTOS[photo];
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
@@ -38,10 +41,10 @@ function HeroPhoto({ photo, sizes, priority = false, className }: { photo: Photo
       alt=""
       width={meta.w}
       height={meta.h}
-      loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "low"}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "low"}
       decoding="async"
-      className={className}
+      draggable={false}
     />
   );
 }
@@ -49,42 +52,66 @@ function HeroPhoto({ photo, sizes, priority = false, className }: { photo: Photo
 export function Hero({ categories }: { categories: HeroCategory[] }) {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const { cityId } = useDemo();
+
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <div className="container-page">
-        <div className="hero-inner">
-          <div className="hero-side hero-side-left" aria-hidden="true">
-            <HeroPhoto photo="service" sizes="(min-width: 1280px) 240px, 18vw" priority />
-          </div>
+      <div className="hero-stage">
+        <div className="hero-gallery hero-gallery-left" aria-hidden="true">
+          <figure className="hero-frame hero-frame-tall">
+            <Photo photo="entrepreneur" sizes="(min-width: 1600px) 24vw, (min-width: 1024px) 24vw, 0px" eager />
+          </figure>
+          <figure className="hero-frame hero-frame-small">
+            <Photo photo="technician" sizes="(min-width: 1600px) 15vw, 0px" />
+          </figure>
+        </div>
 
-          <div className="hero-core">
-            <h1 id="hero-heading" className="hero-title">
-              Everything you need. <span className="hero-title-accent">One place.</span>
-            </h1>
-            <div id="marketplace-search" className="hero-search scroll-mt-28">
-              <SearchField primary label="Search the marketplace" placeholder="Search Arizona" />
+        <div className="hero-core">
+          <h1 id="hero-heading" className="hero-title">
+            Everything you need.
+            <br />
+            <span className="hero-title-accent">One place.</span>
+          </h1>
+
+          <div id="marketplace-search" className="hero-search scroll-mt-28">
+            <div className="hero-search-row">
+              <div className="hero-loc">
+                <LocationPicker />
+              </div>
+              <span className="hero-divider" aria-hidden="true" />
+              <div className="hero-field">
+                <SearchField primary label="Search the marketplace" placeholder="Search Arizona" />
+              </div>
             </div>
-            <div className="hero-meta">
-              <LocationPicker />
-              <button type="button" onClick={() => setAssistantOpen(true)} className="hero-assist">
-                Search assistant
-              </button>
-              <span className="hero-hint">
-                Press <kbd>/</kbd> to search
-              </span>
-            </div>
           </div>
 
-          <div className="hero-side hero-side-right" aria-hidden="true">
-            <HeroPhoto photo="dining" sizes="(min-width: 1280px) 240px, 18vw" priority />
-            <HeroPhoto photo="retail" sizes="(min-width: 1280px) 240px, 18vw" />
-          </div>
-
-          <div className="hero-strip" aria-hidden="true">
-            <HeroPhoto photo="retail" sizes="(max-width: 1023px) 46vw, 320px" priority />
-            <HeroPhoto photo="cafe" sizes="(max-width: 1023px) 46vw, 320px" />
+          <div className="hero-meta">
+            <span className="hero-hint">
+              Press <kbd>/</kbd> to search
+            </span>
+            <span className="hero-meta-dot" aria-hidden="true" />
+            <button type="button" onClick={() => setAssistantOpen(true)} className="hero-assist">
+              Search assistant
+            </button>
           </div>
         </div>
+
+        <div className="hero-gallery hero-gallery-right" aria-hidden="true">
+          <figure className="hero-frame hero-frame-small">
+            <Photo photo="dining" sizes="(min-width: 1600px) 15vw, 0px" />
+          </figure>
+          <figure className="hero-frame hero-frame-tall">
+            <Photo photo="retail" sizes="(min-width: 1600px) 24vw, (min-width: 1024px) 24vw, 0px" eager />
+          </figure>
+        </div>
+      </div>
+
+      <div className="hero-mosaic" aria-hidden="true">
+        <figure className="hero-frame">
+          <Photo photo="entrepreneur" sizes="46vw" eager />
+        </figure>
+        <figure className="hero-frame">
+          <Photo photo="cafe" sizes="46vw" />
+        </figure>
       </div>
 
       <div className="container-page hero-categories">
@@ -106,6 +133,7 @@ export function Hero({ categories }: { categories: HeroCategory[] }) {
           Illustrative stock photography · <Link href="/image-credits">credits</Link>
         </p>
       </div>
+
       {assistantOpen ? <AssistantPanel open onOpenChange={setAssistantOpen} /> : null}
     </section>
   );
